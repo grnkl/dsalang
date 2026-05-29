@@ -1,0 +1,16 @@
+abstract A {}
+
+class C {
+    C x;
+    function init() -> Null {}
+}
+
+instance C of A {}
+
+function main() -> Int {
+    C c = new C();
+    
+    c.x = self;
+    
+    return 1;
+}

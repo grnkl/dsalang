@@ -1,0 +1,9 @@
+abstract A extends B {
+
+}
+
+abstract B extends A {
+    
+}
+
+function main() -> Int { return 1; }

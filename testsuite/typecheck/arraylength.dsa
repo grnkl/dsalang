@@ -1,0 +1,5 @@
+function main() -> Int {
+  Int b = 12345;
+  Int c = b.length;
+  return 0;
+}

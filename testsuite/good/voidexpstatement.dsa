@@ -1,0 +1,12 @@
+function main() -> String {
+  g();
+  return f();
+}
+
+function f() -> String {
+   return "f";
+}
+
+function g() -> Null {
+   return ;
+}

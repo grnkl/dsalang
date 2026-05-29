@@ -1,0 +1,7 @@
+abstract A<<T>> {}
+
+class C<<T>> {
+    function init() -> Null {}
+}
+
+instance C of A<<Unknown>> {}

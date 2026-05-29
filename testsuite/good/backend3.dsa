@@ -1,0 +1,7 @@
+function foo(Int pass) -> Null {
+  return;
+}
+
+function main() -> Int {
+  return 0;
+}

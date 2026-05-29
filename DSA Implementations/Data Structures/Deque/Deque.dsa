@@ -1,0 +1,117 @@
+// not in the pseudocode
+abstract Deque<<T>> extends Collection<<T>> {
+    function insertFirst(T) -> Null;
+    function insertLast(T)  -> Null;
+    function removeFirst()  -> T;
+    function removeLast()   -> T;
+    function peekFirst()    -> T;
+    function peekLast()     -> T;
+}
+
+class DoubleNode<<T>> {
+    T elem;
+    DoubleNode<<T>> prev;
+    DoubleNode<<T>> next;
+
+    function init(T e, DoubleNode<<T>> p, DoubleNode<<T>> n) -> Null {
+        self.elem = e;
+        self.prev = p;
+        self.next = n;
+    }
+}
+
+class DoubleDeque<<T>> {
+    DoubleNode<<T>> head;
+    DoubleNode<<T>> tail;
+    Int dequeSize;
+
+    function init() -> Null {
+        self.head = null;
+        self.tail = null;
+        self.dequeSize = 0;
+    }
+}
+
+// methods toArray, getSize, peekFirst, and peekLast are not in the pseudocode
+instance DoubleDeque of Deque<<T>> {
+
+    function insertFirst(T x) -> Null {
+        if (self.dequeSize == 0) {
+            self.head = new DoubleNode<<T>>(x, null, null);
+            self.tail = self.head;
+        } else {
+            DoubleNode<<T>> newhead = new DoubleNode<<T>>(x, null, self.head);
+            self.head.prev = newhead;
+            self.head = newhead;
+        }
+        self.dequeSize = self.dequeSize + 1;
+    }
+
+    function insertLast(T x) -> Null {
+        if (self.dequeSize == 0) {
+            self.head = new DoubleNode<<T>>(x, null, null);
+            self.tail = self.head;
+        } else {
+            DoubleNode<<T>> newtail = new DoubleNode<<T>>(x, self.tail, null);
+            self.tail.next = newtail;
+            self.tail = newtail;
+        }
+        self.dequeSize = self.dequeSize + 1;
+    }
+
+    function removeFirst() -> T {
+        // assume dequeSize > 0
+        DoubleNode<<T>> removed = self.head;
+        self.head = removed.next;
+        self.head.prev = null;
+        removed.prev = null;
+        removed.next = null;
+        self.dequeSize = self.dequeSize - 1;
+        return removed.elem;
+    }
+
+    function removeLast () -> T {
+        // assume self.dequeSize > 0
+        DoubleNode<<T>> removed = self.tail;
+        self.tail = removed.prev;
+        self.tail.next = null;
+        removed.prev = null;
+        removed.next = null;
+        self.dequeSize = self.dequeSize - 1;
+        return removed.elem;
+    }
+
+    function peekFirst() -> T {
+        return self.head.elem;
+    }
+
+    function peekLast() -> T {
+        return self.tail.elem;
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.dequeSize);
+        DoubleNode<<T>> node = self.head;
+        for (Int i in range(0, self.dequeSize)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.dequeSize;
+    }
+
+    function isEmpty() -> Bool {
+        return self.dequeSize == 0;
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}

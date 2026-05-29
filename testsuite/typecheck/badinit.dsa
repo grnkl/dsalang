@@ -1,0 +1,7 @@
+class C {
+    function init() -> String { return "e"; }
+}
+
+function main() -> Int { 
+    return 1;
+}

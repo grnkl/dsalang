@@ -1,0 +1,4 @@
+function main() -> Int { 
+    while (false){}
+    return 0; 
+}

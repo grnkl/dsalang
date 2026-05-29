@@ -1,0 +1,4 @@
+function main() -> Int {
+    68;
+    return 1;
+}

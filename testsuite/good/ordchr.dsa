@@ -1,0 +1,10 @@
+function main() -> Int {
+    
+    Int c = floor(50000*random());
+    
+    if (c == ord(chr(c))) {
+        return 0;
+    }
+
+    return 1;
+}

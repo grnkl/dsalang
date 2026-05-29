@@ -1,0 +1,6 @@
+abstract Collection <<T>> {
+    function getSize() -> Int;
+    function isEmpty() -> Bool {
+        return self.getSize() == 0;
+    }
+}

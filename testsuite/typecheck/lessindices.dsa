@@ -1,0 +1,7 @@
+function main() -> Int {
+    Array[Array[Bool]] a = new Array[Array[Bool]](1);
+
+    if (a[0]) {}
+    
+    return 0;
+}

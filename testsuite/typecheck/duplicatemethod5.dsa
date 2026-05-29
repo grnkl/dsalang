@@ -1,0 +1,14 @@
+abstract A1 {
+    function foo () -> Null;
+}
+
+abstract A2 {
+    function foo () -> Null;
+}
+
+class C<<T>> where T implements A1, A2 {
+    T x;   
+    function init() -> Null {
+        self.x.foo();
+    }
+}

@@ -1,0 +1,4 @@
+function main() -> Int {
+    Float return;
+    return 1;
+}

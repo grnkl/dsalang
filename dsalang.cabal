@@ -1,0 +1,39 @@
+cabal-version: 2.4
+name: dsalang
+version: 0.1
+build-type: Simple
+
+executable dsalang
+  main-is: DSALang.hs
+  hs-source-dirs: src, .generated
+
+  default-language: Haskell2010
+
+  default-extensions:
+    BlockArguments
+
+  other-modules:
+    Annotated
+    TypeChecker
+    CodeGen
+    Contexts
+    Utils
+    Print
+    DSALang.Abs
+    DSALang.Lex
+    DSALang.Par
+
+  build-depends:
+    base       >= 4.12 && < 5,
+    array,
+    containers,
+    mtl
+
+  ghc-options:
+    -Wall
+    -Wcompat
+
+  build-tool-depends:
+    alex:alex,
+    happy:happy,
+    BNFC:bnfc

@@ -1,0 +1,9 @@
+function f(Int a) -> Null {
+    a = 1;
+}
+
+function main() -> Int {
+    Int a = 0;
+    f(a);
+    return a;
+}

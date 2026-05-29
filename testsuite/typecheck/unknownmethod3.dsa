@@ -1,0 +1,6 @@
+class C<<T>> {
+    T x;   
+    function init() -> Null {
+        self.x.foo();
+    }
+}

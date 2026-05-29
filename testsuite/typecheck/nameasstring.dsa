@@ -1,0 +1,7 @@
+function foo () -> Int { return 0; }
+
+function main () -> Int {
+  "foo";
+  foo();
+  return 0;
+}

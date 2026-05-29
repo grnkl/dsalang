@@ -1,0 +1,31 @@
+abstract A1 {
+    function f1() -> Null;
+}
+
+abstract A2 {
+    function f2() -> Null;
+}
+
+class C {
+    function init() -> Null {}
+    function fc() -> Null {}
+}
+
+instance C of A1 {
+    function f1() -> Null {
+        if (false) {
+            self.f2();
+        }
+        self.fc();
+    }
+}
+
+instance C of A2 {
+    function f2() -> Null {
+        self.f1();
+    }
+}
+
+function main() -> Int {
+    return 0;
+}

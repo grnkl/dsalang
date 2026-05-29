@@ -1,0 +1,6 @@
+function main() -> Int {
+    if (true) {
+        return;
+    }
+    return 1;
+}

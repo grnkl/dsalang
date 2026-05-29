@@ -1,0 +1,26 @@
+abstract A1<<T>> {
+    function foo(T) -> Null;
+}
+
+abstract A2<<T>> {}
+
+function  bar<<B,A>>() -> Null where A implements A1<<A>> and B implements A2<<B>> {}
+
+class I1 {
+    function init() -> Null {}
+}
+
+class I2 {
+    function init() -> Null {}
+}
+
+instance I1 of A1<<I1>> {
+    function foo(I1 x) -> Null {}
+}
+
+instance I2 of A2<<I2>> {}
+
+function main() -> Int {
+    bar<<I2,I1>>();
+    return 0;
+}

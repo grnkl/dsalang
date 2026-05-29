@@ -1,0 +1,3 @@
+class C<<A,B>> where A and B implement Abs {
+    function init() -> Null {}
+}

@@ -1,0 +1,7 @@
+class LinkedSet<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+abstract Abs<<T>> {
+	function foo(LinkedSet<<T>>) -> Null; // LinkedSet<<T>> not well-formed
+}

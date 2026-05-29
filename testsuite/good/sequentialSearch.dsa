@@ -1,0 +1,74 @@
+function sequentialSearch<<A>>(Array[A] arr, A val) -> Int where A implements Eq<<A>> {
+    Int i = 0;
+    while (i < arr.length) {
+        if (arr[i] == val) {
+            return i;
+        }
+        i = i + 1;
+    }
+    return null;
+}
+
+class Student {
+    String name;
+    Float gpa;
+
+    function init (String name, Float gpa) -> Null {
+        self.name = name; self.gpa = gpa;
+    }
+}
+
+instance Student of Eq<<Student>> {
+    function eq (Student other) -> Bool {
+        return self.name == other.name;
+    }
+}
+
+class StudentByGPA {
+    Student st;
+    function init (Student st) -> Null {
+        self.st = st;
+    }
+}
+
+instance StudentByGPA of Eq<<StudentByGPA>> {
+    function eq (StudentByGPA other) -> Bool {
+        return self.st.gpa == other.st.gpa;
+    }
+}
+
+function arrayOfStudents() -> Array[Student] {
+
+    Array[Student] students = new Array[Student](3);
+
+    students[0] = new Student("Alice"  , 4.5);
+    students[1] = new Student("Bob"    , 4.0);
+    students[2] = new Student("Charlie", 4.3);
+
+    return students;
+}
+
+function main() -> Array[Bool] {
+    
+    Array[Bool] results = new Array[Bool](2);
+    
+    Array[Student] students = arrayOfStudents();
+
+    // 1. Is there a student named Bob?
+    Student bob = new Student("Bob",0.0);
+    Int i = sequentialSearch<<Student>>(students, bob);
+    results[0] = (i != null) and (students[i].name == "Bob"); // true
+
+    // 2. Is there a student with GPA 5.0?
+    Student gpa5 = new Student("",5.0);
+    Array[StudentByGPA] studentsByGPA = new Array[StudentByGPA](students.length);
+    i = 0;
+    for (Student s in students) {
+        studentsByGPA[i] = new StudentByGPA(s);
+        i = i + 1;
+    }
+    i = sequentialSearch<<StudentByGPA>>(studentsByGPA, new StudentByGPA(gpa5));
+    results[1] = (i != null) and (studentsByGPA[i].st.gpa == 5.0); // false, second operand not evaluated
+
+    return results;
+}

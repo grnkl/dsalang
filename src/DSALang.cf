@@ -1,0 +1,131 @@
+entrypoints Prog ;
+
+Program. Prog ::= [Definition] ;
+separator nonempty Definition "" ;
+
+FunDef. Definition ::= "function" Name MaybeTypeVars "(" [Arg] ")" "->" Type MaybeTypeConstraints Blk ;
+
+TypeVars. MaybeTypeVars ::= "<<" [Name] ">>" ;
+NoTypeVs. MaybeTypeVars ::= ;
+separator nonempty Name "," ;
+
+Argument. Arg ::= Type Name ;
+separator Arg "," ;
+
+TypeConstraints. MaybeTypeConstraints ::= "where" [TypeConstraint] ;
+NoTypeConstr.    MaybeTypeConstraints ::= ;
+
+TypeConstr. TypeConstraint ::= Name "implements" [Abstract] ;
+separator nonempty TypeConstraint "and" ;
+
+Abstract. Abstract ::= Name MaybeTypes ;
+separator nonempty Abstract "," ;
+
+-- Types
+Int.   Type ::= "Int"    ;
+Float. Type ::= "Float"  ;
+Bool.  Type ::= "Bool"   ;
+Chr.   Type ::= "Char"   ;
+Str.   Type ::= "String" ;
+Null.  Type ::= "Null"   ;
+Array. Type ::= "Array" "[" Type "]" ;
+TName. Type ::= Name MaybeTypes ; -- classes, abstracts, type variables
+
+Types.   MaybeTypes ::= "<<" [Type] ">>" ;
+NoTypes. MaybeTypes ::= ;
+separator nonempty Type "," ;
+
+Block. Blk ::= "{" [Stmt] "}" ;
+separator Stmt "" ; -- allow empty blocks
+
+-- Statements
+-- SEmpty.  Stmt ::= ";" ;
+SBlock.  Stmt ::= Blk ;
+SDecl.   Stmt ::= Type Name MaybeInit ";" ;
+SAssgn.  Stmt ::= Exp8 "=" Exp ";" ;
+SReturn. Stmt ::= "return" MaybeExp ";" ;
+SIf.     Stmt ::= "if" "(" Exp ")" Blk ;
+SIfElse. Stmt ::= "if" "(" Exp ")" Blk "else" Blk ;
+SWhile.  Stmt ::= "while" "(" Exp ")" Blk ;
+SFor.    Stmt ::= "for" "(" Type Name "in" Exp ")" Blk ;
+SExp.    Stmt ::= Exp ";" ;
+
+Init.   MaybeInit ::= "=" Exp ;
+NoInit. MaybeInit ::= ;
+
+IsExp. MaybeExp ::= Exp;
+NoExp. MaybeExp ::= ;
+
+-- Expressions
+EVar.      Exp9 ::= Name   ;
+ELitInt.   Exp9 ::= Integer ;
+ELitFloat. Exp9 ::= Double  ;
+ELitTrue.  Exp9 ::= "true"  ;
+ELitFalse. Exp9 ::= "false" ;
+EChar.     Exp9 ::= Char    ;
+EString.   Exp9 ::= String  ;
+ENull.     Exp9 ::= "null"  ;
+ESelf.     Exp9 ::= "self"  ;
+EApp.      Exp9 ::= Name MaybeTypes "(" [Exp] ")" ;
+ENew.      Exp9 ::= "new" Type "(" [Exp] ")" ;
+EIdx.      Exp9 ::= Exp8 "[" Exp "]" ;
+
+EDotF.   Exp8 ::= Exp8 "." Name ;
+EDotM.   Exp8 ::= Exp8 "." Name "(" [Exp] ")" ;
+
+ENot.   Exp7 ::= "not" Exp8 ;
+ENeg.   Exp7 ::=  "-"  Exp8 ;
+EBWNot. Exp7 ::=  "~"  Exp8 ; -- bitwise not
+
+EMul. Exp6 ::= Exp6 MulOp Exp7 ;
+EAdd. Exp5 ::= Exp5 AddOp Exp6 ;
+ERel. Exp4 ::= Exp4 RelOp Exp5 ;
+
+EBWAnd. Exp3 ::= Exp4  "&"  Exp3 ; -- bitwise and
+EBWOr.  Exp2 ::= Exp3  "|"  Exp2 ; -- bitwise or
+EAnd.   Exp1 ::= Exp2 "and" Exp1 ;
+EOr.    Exp  ::= Exp1 "or"  Exp ;
+
+coercions Exp 9 ;
+separator Exp "," ;
+
+Plus.  AddOp ::= "+" ;
+Minus. AddOp ::= "-" ;
+
+Times. MulOp ::= "*" ;
+Div.   MulOp ::= "/" ;
+Mod.   MulOp ::= "%" ;
+
+LTH. RelOp ::= "<"  ;
+LE.  RelOp ::= "<=" ;
+GTH. RelOp ::= ">"  ;
+GE.  RelOp ::= ">=" ;
+EQU. RelOp ::= "==" ;
+NE.  RelOp ::= "!=" ;
+
+ClassDef. Definition ::= "class" Name MaybeTypeVars MaybeTypeConstraints "{" [MVDecl] "}" ;
+
+VDecl. MVDecl ::= Type Name ";" ;
+MDecl. MVDecl ::= Method;
+
+Methd. Method ::= "function" Name "(" [Arg] ")" "->" Type Blk ;
+
+AbsDef. Definition ::= "abstract" Name MaybeTypeVars MaybeExtends "{" [MethodSig] "}" ;
+
+Extends. MaybeExtends ::= "extends" Name MaybeTypeVars ;
+NoExt.   MaybeExtends ::= ;
+
+MSig. MethodSig ::= "function" Name "(" [SigArg] ")" "->" Type ";" ;
+SigArg. SigArg ::= Type;
+separator SigArg "," ;
+
+InstanceDef. Definition ::= "instance" Name "of" Abstract "{" [Method] "}" ;
+
+separator MVDecl "";
+separator MethodSig "";
+separator Method "";
+
+comment "//" ;
+comment "/*" "*/" ;
+
+token Name (letter (letter | digit | '_')*) ;

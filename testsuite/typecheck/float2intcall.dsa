@@ -1,0 +1,6 @@
+function main() -> Int {
+    foo(1.0);
+    return 0 ;
+}
+
+function foo(Int x) -> Null { x = x + 1; }

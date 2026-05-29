@@ -1,0 +1,16 @@
+class C {
+    function init() -> Null {}
+}
+
+instance C of Eq<<C>> {
+    function eq(C other) -> Bool { return true; }
+}
+
+class D<<C>> where C implements Eq<<C>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    D<<C>> x;
+    return 1;
+}

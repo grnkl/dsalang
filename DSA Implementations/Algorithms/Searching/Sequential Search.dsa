@@ -1,0 +1,8 @@
+function sequentialSearch<<A>>(Array[A] arr, A val) -> Int where A implements Eq<<A>> {
+    for (Int i in range(0,arr.length)) {
+        if (arr[i] == val) {
+            return i;
+        }
+    }
+    return null;
+}

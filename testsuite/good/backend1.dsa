@@ -1,0 +1,17 @@
+function pass() -> Null { return; }
+
+class C {
+    function init() -> Null {}
+
+    function len(Int a) -> Null { return; }
+}
+
+function len(Int a) -> Null { return; }
+
+function main() -> Int {
+    pass();
+    len(5);
+    (new C()).len(5);
+    Int yield = 0;
+    return yield;
+}

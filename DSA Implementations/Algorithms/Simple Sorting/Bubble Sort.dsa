@@ -1,0 +1,17 @@
+function bubbleSort<<A>>(Array[A] arr) -> Null where A implements Cmp<<A>> {
+    Int n = arr.length;
+    for (Int i in range(0,n-1)) {
+        for (Int j in range(1,n-i)) {
+            if (arr[j-1] > arr[j]) {
+                swap<<A>>(arr, j-1, j);
+            }
+        }
+    }
+}
+
+// not defined in the pseudocode
+function swap<<A>>(Array[A] arr, Int i, Int j) -> Null {
+    A tmp  = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+}

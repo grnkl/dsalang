@@ -1,0 +1,133 @@
+abstract PriorityQueue<<T>> extends Collection<<T>> {
+    function add(T)      -> Null;
+    function removeMin() -> T;
+    function getMin()    -> T;
+}
+
+class MinHeap<<T>> where T implements Cmp<<T>> {
+    Array[T] heap;
+    Int size;
+
+    function init() -> Null {
+        self.heap = new Array[T](10);
+        self.size = 0;
+    }
+
+    function isLeaf(Int pos) -> Bool {
+        return pos >= self.size / 2;
+    }
+
+    function getLeftChild(Int pos) -> Int {
+        return 2 * pos + 1;
+    }
+
+    function getRightChild(Int pos) -> Int {
+        return 2 * pos + 2;
+    }
+
+    function getParent(Int pos) -> Int {
+        return (pos - 1) / 2;
+    }
+
+    function swap(Int i, Int j) -> Null {
+        T tmp = self.heap[i];
+        self.heap[i] = self.heap[j];
+        self.heap[j] = tmp;
+    }
+
+    function resizeHeap(Int newCapacity) -> Null {
+        Array[T] oldheap = self.heap;
+        self.heap = new Array[T](newCapacity);
+        for (Int i in range(0, self.size)) {
+            self.heap[i] = oldheap[i];
+        }
+    }
+
+    function siftUp(Int pos) -> Int {
+        while (pos > 0) {
+            Int parent = self.getParent(pos);
+            if (self.heap[pos] >= self.heap[parent]) {
+                return pos;
+            }
+            self.swap(pos, parent);
+            pos = parent;
+        }
+    }
+
+    function siftDown(Int pos) -> Int {
+        while (not self.isLeaf(pos)) {
+            Int child = self.getLeftChild(pos);
+            Int right = self.getRightChild(pos);
+            if (right < self.size and self.heap[right] < self.heap[child]) {
+                child = right;
+            }
+            if (self.heap[child] >= self.heap[pos]) {
+                return pos;
+            }
+            self.swap(pos, child);
+            pos = child;
+        }
+    }
+
+    function buildHeap(Array[T] array) -> Null {
+        self.heap = array;
+        self.size = self.heap.length;
+        Int mid = self.getParent(self.size-1);
+        for (Int i in range(mid,-1)) {
+            self.siftDown(i);
+        }
+    }
+}
+
+// methods toArray and getSize are not in the pseudocode
+instance MinHeap of PriorityQueue<<T>> {
+
+    function add(T elem) -> Null {
+        if (self.size >= self.heap.length) {
+            self.resizeHeap(self.heap.length * 2);
+        }
+        self.heap[self.size] = elem;
+        self.siftUp(self.size);
+        self.size = self.size + 1;
+    }
+
+    function removeMin() -> T {
+        T removed = self.heap[0];
+        self.swap(0,self.size-1);
+        self.size = self.size-1;
+        if (self.size > 0) {
+            self.siftDown(0);
+        }
+        return removed;
+    }
+
+    function getMin() -> T {
+        if (self.size > 0) {
+            return self.heap[0];
+        }
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        for (Int i in range(0,self.size)) {
+            elements[i] = self.heap[i];
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}

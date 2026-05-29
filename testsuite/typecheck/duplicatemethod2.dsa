@@ -1,0 +1,16 @@
+abstract A {
+    function x() -> Char;
+}
+
+class C {
+    function init() -> Null {}
+    function x() -> Char { return 'a'; }
+}
+
+instance C of A {
+    function x() -> Char { return 'b'; }
+}
+
+function main() -> Int {
+    return 1;
+}

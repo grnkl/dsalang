@@ -1,0 +1,5 @@
+class C<<T>> {
+    T xx;
+    function init() -> Null { xx = null; }
+    function <<T>> get() -> T { return xx; }
+}   

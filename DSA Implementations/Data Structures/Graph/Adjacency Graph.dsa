@@ -1,0 +1,313 @@
+abstract Graph<<V>> {
+    function getSize() -> Int;
+    function vertices() -> Collection<<V>>;
+    function outgoingEdges(V) -> Collection<<Edge<<V>>>>;
+}
+
+class Edge<<V>> {
+    V start;
+    V end;
+    Float weight;
+
+    function init(V start, V end) -> Null {
+        self.start = start;
+        self.end = end;
+        self.weight = 1.0;
+    }
+}
+
+class AdjacencyGraph<<V>> where V implements Cmp<<V>> {
+    Map<<V,List<<Edge<<V>>>>>> edgesMap;
+    Set<<V>> verticesSet;
+    Int size;
+
+    function init() -> Null {
+        self.edgesMap = new BSTMap<<V, List<<Edge<<V>>>>>>();
+        self.verticesSet = new LinkedSet<<V>>();
+        self.size = self.verticesSet.getSize(); // 0
+    }
+}
+
+instance AdjacencyGraph of Graph<<V>> {
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function vertices() -> Collection<<V>> {
+        return self.verticesSet;
+    }
+
+    function outgoingEdges(V v) -> Collection<<Edge<<V>>>> {
+        return self.edgesMap.get(v);
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+abstract List<<T>> extends Collection<<T>> {
+    function add(Int, T) -> Null;
+    function get(Int) -> T;
+    function set(Int, T) -> Null;
+    function remove(Int) -> T;
+}
+
+abstract Set<<T>> extends Collection<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}
+
+class SetNode<<T>> {
+    T elem;
+    SetNode<<T>> next;
+
+    function init(T elem, SetNode<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}
+
+class LinkedSet<<T>> where T implements Eq<<T>> {
+    SetNode<<T>> head;
+    Int size;
+
+    function init() -> Null {
+        self.head = null;
+        self.size = 0;
+    }
+}
+
+// methods toArray and getSize are not in the pseudocode
+instance LinkedSet of Set<<T>> {
+
+    function add(T elem) -> Null {
+        if (not self.contains(elem)) {
+            SetNode<<T>> newHead = new SetNode<<T>>(elem, self.head);
+            self.head = newHead;
+            self.size = self.size + 1;
+        }
+    }
+
+    function remove(T elem) -> Null {
+        SetNode<<T>> prev = null;
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                if (prev == null) {
+                    self.head = node.next;
+                } else {
+                    prev.next = node.next;
+                }
+                node.next = null;
+                self.size = self.size-1;
+                return;
+            }
+            prev = node;
+            node = node.next;
+        }
+    }
+
+    function contains(T elem) -> Bool {
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                return true;
+            }
+            node = node.next;
+        }
+        return false;
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        SetNode<<T>> node = self.head;
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+}
+
+abstract Map<<K,V>> extends Collection<<K>> {
+    function put(K,V)       -> Null;
+    function get(K)         -> V;
+    function remove(K)      -> Null;
+    function containsKey(K) -> Bool;
+}
+
+class BSTNode<<K,V>> {
+    K key;
+    V value;
+    BSTNode<<K,V>> right;
+    BSTNode<<K,V>> left;
+
+    function init(K k, V v, BSTNode<<K,V>> r, BSTNode<<K,V>> l) -> Null {
+        self.key   = k;
+        self.value = v;
+        self.right = r;
+        self.left  = l;
+    }
+}
+
+class BSTMap<<K,V>> where K implements Cmp<<K>> {
+    BSTNode<<K,V>> root;
+    Int size;
+
+    function init() -> Null {
+        self.root = null;
+        self.size = 0;
+    }
+
+    function getHelper(BSTNode<<K,V>> node, K key) -> V {
+        if (node == null) {
+            return null;
+        } else {
+            if (key < node.key) {
+                return self.getHelper(node.left, key);
+            } else {
+                if (key > node.key) {
+                    return self.getHelper(node.right, key);
+                } else { // key == node.key
+                    return node.value;
+                }
+            }
+        }
+    }
+
+    function putHelper(BSTNode<<K,V>> node, K key, V value) -> BSTNode<<K,V>> {
+        if (node == null) {
+            self.size = self.size + 1;
+            return new BSTNode<<K,V>>(key, value, null, null);
+        } else {
+            if (key < node.key) {
+                node.left = self.putHelper(node.left, key, value);
+            } else {
+                if (key > node.key) {
+                    node.right = self.putHelper(node.right, key, value);
+                } else { // key == node.key
+                    node.value = value;
+                }
+            }
+        }
+        return node;
+    }
+
+    function largestNode(BSTNode<<K,V>> node) -> BSTNode<<K,V>> {
+        while (node.right != null) {
+            node = node.right;
+        }
+        return node;
+    }
+
+    function removeHelper(BSTNode<<K,V>> node, K key) -> BSTNode<<K,V>> {
+        if (node == null) {
+            return null;
+        } else {
+            if (key < node.key) {
+                node.left = self.removeHelper(node.left, key);
+                return node;
+            } else {
+                if (key > node.key) {
+                    node.right = self.removeHelper(node.right, key);
+                    return node;
+                } else { // key == node.key
+                    if (node.left == null) {
+                        self.size = self.size - 1;
+                        return node.right;
+                    } else {
+                        if (node.right == null) {
+                            self.size = self.size - 1;
+                            return node.left;
+                        } else {
+                            BSTNode<<K,V>> predecessor = self.largestNode(node.left);
+                            node.key = predecessor.key;
+                            node.value = predecessor.value;
+                            node.left = self.removeHelper(node.left, predecessor.key);
+                            return node;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// methods toArray, getSize, and containsKey are not in the pseudocode
+instance BSTMap of Map<<K,V>> {
+
+    function get(K key) -> V {
+        return self.getHelper(self.root, key);
+    }
+
+    function put(K key, V value) -> Null {
+        self.root = self.putHelper(self.root, key, value);
+    }
+
+    function remove(K key) -> Null {
+        self.root = self.removeHelper(self.root, key);
+    }
+
+    function containsKey(K key) -> Bool {
+        BSTNode<<K,V>> node = self.root;
+        while (node != null) {
+            if (key == node.key) {
+                return true;
+            } else {
+                if (key < node.key) {
+                    node = node.left;
+                } else { // key > node.key
+                    node = node.right;
+                }
+            }
+        }
+        return false;
+    }
+
+    function toArray() -> Array[K] {
+        Array[K] elements = new Array[K](self.size);
+        inOrderBSThelper<<K,V>>(self.root, elements, 0);
+        return elements;
+    }
+    
+    function getSize() -> Int {
+        return self.size;
+    }
+    
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+}
+
+// not in the pseudocode
+// could have been a method BSTMap or BSTNode instead
+function inOrderBSThelper<<K,V>>(BSTNode<<K,V>> node, Array[K] arr, Int i) -> Int {
+    if (node == null) {
+        return i;
+    }
+
+    // left subtree
+    i = inOrderBSThelper<<K,V>>(node.left, arr, i);
+
+    arr[i] = node.key;
+    i = i + 1;
+
+    // right subtree
+    i = inOrderBSThelper<<K,V>>(node.right, arr, i);
+    
+    return i;
+}

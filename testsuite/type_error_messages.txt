@@ -1,0 +1,2417 @@
+############################################################
+testsuite/typecheck/abstractaritymismatch1.dsa
+############################################################
+
+abstract Abs<<T>> {
+
+}
+
+class C<<M,V>> where V implements Eq<<V,V>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+Wrong number of type arguments for constraint Eq<<V, V>>
+Expected: 1
+Got:      2
+
+
+############################################################
+testsuite/typecheck/abstractaritymismatch2.dsa
+############################################################
+
+abstract Abs<<T>> {
+
+}
+
+class C1<<A>> {
+    function init() -> Null {}
+}
+
+class C2<<T>> where T implements Abs<<C1<< Abs<<T,T>> >>>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C2:
+While checking the validity of type arguments of abstract Abs<<C1<<Abs<<T, T>>>>>>:
+While checking the validity of type arguments of class C1<<Abs<<T, T>>>>:
+Wrong number of type arguments for abstract Abs<<T, T>>
+Expected: 1
+Got:      2
+
+
+############################################################
+testsuite/typecheck/abstractaritymismatch3.dsa
+############################################################
+
+abstract Abs1<<T>> {
+
+}
+
+abstract Abs2<<V>> extends Abs1<<V,V>> {
+
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+Abstract Abs2 extends abstract Abs1 with wrong number of type parameters
+Expected: 1
+Got:      2
+
+
+############################################################
+testsuite/typecheck/abstractaritymismatch4.dsa
+############################################################
+
+abstract A<<T>> {
+
+}
+
+class C<<T>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+instance C of A<<T,T>> {
+    
+}
+
+TYPE ERROR
+In instance C of A:
+Wrong number of type arguments for abstract A
+Expected: 1
+Got:      2
+
+
+############################################################
+testsuite/typecheck/abstractaritymismatch5.dsa
+############################################################
+
+abstract A<<T>> {
+
+}
+
+class C<<T>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+instance C of A<<A<<T,T>>>> {
+
+}
+
+TYPE ERROR
+In instance C of A:
+While checking the type arguments of A<<A<<T, T>>>>:
+Wrong number of type arguments for abstract A<<T, T>>
+Expected: 1
+Got:      2
+
+
+############################################################
+testsuite/typecheck/abstractextendsundefined.dsa
+############################################################
+
+abstract A extends Unknown {}
+
+TYPE ERROR
+Abstract A extends undefined abstract Unknown
+
+
+############################################################
+testsuite/typecheck/abstractinstantiation.dsa
+############################################################
+
+abstract A { }
+
+function main () -> Int {
+    A a = new A();
+    return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'A a = new A();'
+New object allocation not supported for type A
+Only String, Array, and class types are supported
+
+
+############################################################
+testsuite/typecheck/arrayassignment.dsa
+############################################################
+
+function main() -> Int {
+  Array[Int] a;
+  a = new Array[Int](3);
+  a[1] = "number";
+  return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'a[1] = "number";'
+Expression with unexpected type: "number"
+Expected: Int
+Got:      String
+
+
+############################################################
+testsuite/typecheck/arraycomparison1.dsa
+############################################################
+
+class C<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+
+function main() -> Int {
+
+    C<<Array[Int]>> x;
+
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'C<<Array[Int]>> x;'
+While checking validity of type C<<Array[Int]>>:
+While checking if the type arguments of class C<<Array[Int]>> satisfy C's constraints:
+Array[Int] cannot satisfy constraint Eq<<Array[Int]>>
+(Array types implement no abstracts)
+
+
+############################################################
+testsuite/typecheck/arraycomparison2.dsa
+############################################################
+
+function main() -> Int {
+
+    Array[Int] x = new Array[Int](1);
+    Array[Int] y = new Array[Int](1);
+
+    x[0] = 0;
+    y[0] = 0;
+
+    if (x <= y) { return 1; }
+
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'if (x <= y) {...}'
+Comparison not supported between Array[Int] and Array[Int]
+Left operand (Array[Int]): x
+Right operand (Array[Int]): y
+
+
+############################################################
+testsuite/typecheck/arrayfield.dsa
+############################################################
+
+function main() -> Int {
+    Array[Int] x = new Array[Int](4);
+    Int f = x.something;
+    return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int f = x.something;'
+Invalid Array field: something
+The only valid Array field is 'length'
+
+
+############################################################
+testsuite/typecheck/arraylengthassignment.dsa
+############################################################
+
+function main() -> Int {
+    Array[Int] arr;
+    arr.length = 3;
+
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'arr.length = 3;'
+Assignment to special 'length' field of Strings and Arrays not supported
+
+
+############################################################
+testsuite/typecheck/arraylength.dsa
+############################################################
+
+function main() -> Int {
+  Int b = 12345;
+  Int c = b.length;
+  return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int c = b.length;'
+Field access not supported for type: Int
+
+
+############################################################
+testsuite/typecheck/assignbeforedecl.dsa
+############################################################
+
+function main() -> Int {
+    c = 'k';
+    Int c;
+    return 1;
+}
+
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'c = 'k';'
+Variable c not in scope
+
+
+############################################################
+testsuite/typecheck/assignmentfromarray.dsa
+############################################################
+
+function main() -> Int {
+    Bool x = (new Array[Int](20))[0];
+    return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Bool x = new Array[Int](20)[0];'
+Expression with unexpected type: new Array[Int](20)[0]
+Expected: Bool
+Got:      Int
+
+
+############################################################
+testsuite/typecheck/badcomparison.dsa
+############################################################
+
+class C {
+
+    function init() -> Null {
+        if (1.0 <= 4 - 3 % 3 != 1.0 <= 4 - 3 % 3 | 3) {}
+    }
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+In method init of class C:
+In statement 'if (1.0 <= 4 - 3 % 3 != 1.0 <= 4 - 3 % 3 | 3) {...}'
+While checking expression '1.0 <= 4 - 3 % 3 != 1.0 <= 4 - 3 % 3 | 3'
+Equality comparison not supported between Bool and Float
+Left operand (Bool): 1.0 <= 4 - 3 % 3
+Right operand (Float): 1.0
+
+
+############################################################
+testsuite/typecheck/badconstraint1.dsa
+############################################################
+
+abstract Abs <<A, B>>  {}
+
+class C<<T>> where T implements Abs<<T, Unbound>> {
+    function init () -> Null {}
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+While checking the validity of type arguments of abstract Abs<<T, Unbound>>:
+Unknown type: Unbound
+
+
+############################################################
+testsuite/typecheck/badconstraint2.dsa
+############################################################
+
+abstract Abs <<A, B>>  {}
+
+class C<<T>> where T implements Abs<<T, Abs<<T,Unbound>>>> {
+    function init () -> Null {}
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+While checking the validity of type arguments of abstract Abs<<T, Abs<<T, Unbound>>>>:
+While checking the validity of type arguments of abstract Abs<<T, Unbound>>:
+Unknown type: Unbound
+
+
+############################################################
+testsuite/typecheck/badconstraint3.dsa
+############################################################
+
+class C<<T>> where T implements Unknown<<T>> {
+    function init() -> Null {}
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+T implements unknown abstract: Unknown
+
+
+############################################################
+testsuite/typecheck/badconstraint4.dsa
+############################################################
+
+function f<<A>>() -> Null where A implements Cmp<<A>> {}
+
+function main() -> Int {
+    f<<Bool>>();
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'f<<Bool>>();'
+While checking if the type arguments of function f<<Bool>> satisfy f's constraints:
+Type Bool cannot satisfy constraint Cmp<<Bool>>
+
+
+############################################################
+testsuite/typecheck/baddiamond.dsa
+############################################################
+
+abstract A {
+    function foo() -> Null;
+}
+
+abstract B extends A {}
+
+abstract C extends A {}
+
+class D {
+    function init() -> Null {}
+}
+
+instance D of B {
+    function foo() -> Null {}
+}
+
+instance D of C {
+    function foo() -> Null {}
+}
+
+TYPE ERROR
+Class D implements multiple abstracts defining method(s): foo
+
+
+############################################################
+testsuite/typecheck/badexpressionstatement.dsa
+############################################################
+
+function main() -> Int {
+    68;
+    return 1;
+}
+
+
+TYPE ERROR
+In (top-level) function main:
+In statement '68;'
+Invalid use of expression '68' as statement
+Only function and method calls can be used as statements
+
+
+############################################################
+testsuite/typecheck/badfield.dsa
+############################################################
+
+
+class C {
+    X x;
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+In declaration of field x of class C:
+Unknown type: X
+
+
+############################################################
+testsuite/typecheck/badfor1.dsa
+############################################################
+
+function main() -> Int {
+    
+    for (Int x in new Array[Bool](2)) {
+        Bool y = x == null;
+    }
+
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'for (Int x in new Array[Bool](2)) {...}'
+Expression with unexpected type: new Array[Bool](2)
+Expected: Array[Int]
+Got:      Array[Bool]
+
+
+############################################################
+testsuite/typecheck/badfor2.dsa
+############################################################
+
+function main() -> Int {
+    Int arr;
+
+    for (Int i in arr) {
+    }
+
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'for (Int i in arr) {...}'
+Expression with unexpected type: arr
+Expected: Array[Int]
+Got:      Int
+
+
+############################################################
+testsuite/typecheck/badfunctionreturntype.dsa
+############################################################
+
+function main() -> Unknown {
+    return null;
+}
+
+TYPE ERROR
+While checking the return type of function main:
+Unknown type: Unknown
+
+
+############################################################
+testsuite/typecheck/badinit.dsa
+############################################################
+
+class C {
+    function init() -> String { return "e"; }
+}
+
+function main() -> Int { 
+    return 1;
+}
+
+TYPE ERROR
+init method of class C has invalid signature.
+Expected Null return type, got String instead.
+
+
+############################################################
+testsuite/typecheck/badmethodreturntype.dsa
+############################################################
+
+abstract A<<T>> {}
+
+class C {
+    function init() -> Null {}
+    function f() -> A<<Unknown, String>> {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+While checking the return type of method f of class C:
+While checking the validity of type arguments of abstract A<<Unknown, String>>:
+Unknown type: Unknown
+
+
+############################################################
+testsuite/typecheck/badnonnullreturn.dsa
+############################################################
+
+function main() -> Null {
+     return 1;
+}
+
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return 1;'
+Expression with unexpected type: 1
+Expected: Null
+Got:      Int
+
+
+############################################################
+testsuite/typecheck/badnullreturn.dsa
+############################################################
+
+function main() -> Int {
+    if (true) {
+        return;
+    }
+    return 1;
+}
+
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'if (true) {...}'
+In statement 'return;'
+Return statements in non-Null functions must specify a return value
+
+
+############################################################
+testsuite/typecheck/badreturn.dsa
+############################################################
+
+function main() -> Int {
+     return true;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return true;'
+Expression with unexpected type: true
+Expected: Int
+Got:      Bool
+
+
+############################################################
+testsuite/typecheck/badself.dsa
+############################################################
+
+abstract A {}
+
+class C {
+    C x;
+    function init() -> Null {}
+}
+
+instance C of A {}
+
+function main() -> Int {
+    C c = new C();
+    
+    c.x = self;
+    
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'c.x = self;'
+Use of 'self' outside of class method
+
+
+############################################################
+testsuite/typecheck/badsubtyping1.dsa
+############################################################
+
+abstract A<<K>> {}
+
+class C<<T,V>> where T implements A<<V>> {
+    function init() -> Null {}
+}
+
+abstract B<<T1,T2>>  {}
+
+abstract D<<U1,U2>> extends B<<U1,U2>> {}
+
+function f(C<<D<<Int,Bool>>,Int>> x) -> Null {}
+
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+While checking the validity of argument types in function f:
+While checking if the type arguments of class C<<D<<Int, Bool>>, Int>> satisfy C's constraints:
+While checking if D<<Int, Bool>> is a subtype of A<<Int>>:
+Abstract D does not implement abstract A
+
+
+############################################################
+testsuite/typecheck/badsubtyping2.dsa
+############################################################
+
+abstract A<<K>> {}
+
+class C<<T,V>> where T implements A<<T>> {
+    function init() -> Null {}
+}
+
+abstract B<<T1,T2>> extends A<<T1>> {}
+
+abstract D<<U1,U2>> extends B<<U1,U2>> {}
+
+function f(C<<D<<Int,Bool>>,Int>> x) -> Null {}
+
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+While checking the validity of argument types in function f:
+While checking if the type arguments of class C<<D<<Int, Bool>>, Int>> satisfy C's constraints:
+While checking if D<<Int, Bool>> is a subtype of A<<D<<Int, Bool>>>>:
+Type argument mismatch when instantiating abstract A
+Expected: D<<Int, Bool>>
+Got:      Int
+
+
+############################################################
+testsuite/typecheck/classaritymismatch1.dsa
+############################################################
+
+class C {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+
+    C<<Int>> x;
+
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'C<<Int>> x;'
+While checking validity of type C<<Int>>:
+Wrong number of type arguments for class C
+Expected: 0
+Got:      1
+
+
+############################################################
+testsuite/typecheck/classaritymismatch2.dsa
+############################################################
+
+class C<<T>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+
+    C x;
+
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'C x;'
+While checking validity of type C:
+Wrong number of type arguments for class C
+Expected: 1
+Got:      0
+
+
+############################################################
+testsuite/typecheck/classimplementsundefined.dsa
+############################################################
+
+class C { function init() -> Null {} }
+
+instance C of NoAbs {}
+
+function main() -> Int { return 0; }
+
+TYPE ERROR
+The following abstracts are undefined, but are instantiated by classes: NoAbs
+
+
+############################################################
+testsuite/typecheck/constraintnotsatisfied1.dsa
+############################################################
+
+class C<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+
+class D<<V>> {
+    C<<V>> obj;
+    
+    function init() -> Null {
+        self.obj = null;
+    }
+}
+
+
+TYPE ERROR
+In declaration of field obj of class D:
+While checking if the type arguments of class C<<V>> satisfy C's constraints:
+Type variable V does not implement constraint Eq<<V>>
+
+
+############################################################
+testsuite/typecheck/constraintnotsatisfied2.dsa
+############################################################
+
+abstract A<<X>> {}
+
+class C<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+
+class D<<V>> where V implements A<<C<<V>>>> {
+    function init() -> Null {}
+}
+
+TYPE ERROR
+While checking the validity of constraints in class D:
+While checking the validity of type arguments of abstract A<<C<<V>>>>:
+While checking if the type arguments of class C<<V>> satisfy C's constraints:
+Type variable V does not implement constraint Eq<<V>>
+
+
+############################################################
+testsuite/typecheck/constraintnotsatisfied3.dsa
+############################################################
+
+class C<<T>> where T implements Cmp<<T>> {
+    function init() -> Null {}
+}
+
+class D {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+
+    C<<D>> x;
+
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'C<<D>> x;'
+While checking validity of type C<<D>>:
+While checking if the type arguments of class C<<D>> satisfy C's constraints:
+Class D implements no abstracts so it cannot be a subtype of Cmp<<D>>, required by C
+
+
+############################################################
+testsuite/typecheck/cyclic1.dsa
+############################################################
+
+abstract A extends B {
+
+}
+
+abstract B extends A {
+    
+}
+
+function main() -> Int { return 1; }
+
+TYPE ERROR
+Detected cyclic abstract inheritance involving A
+
+
+############################################################
+testsuite/typecheck/cyclic2.dsa
+############################################################
+
+abstract Abs1<<A>> extends Abs2<<A>> {
+
+}
+
+abstract Abs2<<B>> extends Abs3<<B>> {
+    
+}
+
+abstract Abs3<<C>> extends Abs1<<C>> {
+    
+}
+
+function main() -> Int { return 1; }
+
+TYPE ERROR
+Detected cyclic abstract inheritance involving Abs1
+
+
+############################################################
+testsuite/typecheck/cyclicconstraint1.dsa
+############################################################
+
+class C<<T>> where T implements Abs<<C<<T>>>> {
+    function init() -> Null {}
+}
+
+abstract Abs<<T>> {
+
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+While checking the validity of type arguments of abstract Abs<<C<<T>>>>:
+While checking if the type arguments of class C<<T>> satisfy C's constraints:
+While checking the validity of type arguments of constraint Abs<<C<<T>>>>:
+While checking if the type arguments of class C<<T>> satisfy C's constraints:
+Cyclic constraint: T implements Abs<<C<<T>>>>
+
+
+############################################################
+testsuite/typecheck/cyclicconstraint2.dsa
+############################################################
+
+
+class C<<T>> where T implements A<<D<<T>>>> {
+    function init() -> Null {}
+}
+
+class D<<U>> where U implements A<<C<<U>>>> {
+    function init() -> Null {}
+}
+
+abstract A<<V>> {}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+While checking the validity of type arguments of abstract A<<D<<T>>>>:
+While checking if the type arguments of class D<<T>> satisfy D's constraints:
+While checking the validity of type arguments of constraint A<<C<<T>>>>:
+While checking if the type arguments of class C<<T>> satisfy C's constraints:
+While checking the validity of type arguments of constraint A<<D<<T>>>>:
+While checking if the type arguments of class D<<T>> satisfy D's constraints:
+Cyclic constraint: T implements A<<C<<T>>>>
+
+
+############################################################
+testsuite/typecheck/doubledecl.dsa
+############################################################
+
+function main() -> Int {
+    Int x;
+    Int x;
+	return 0 ;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int x;'
+Variable x already defined in the inner scope
+
+
+############################################################
+testsuite/typecheck/duplicateabstract.dsa
+############################################################
+
+abstract A<<T>> {
+
+}
+
+abstract A<<T,U>> {
+  
+}
+
+TYPE ERROR
+The following abstracts are defined more than once: A
+
+
+############################################################
+testsuite/typecheck/duplicateclass.dsa
+############################################################
+
+class C {
+
+}
+
+class C {
+  
+}
+
+TYPE ERROR
+The following classes are defined more than once: C
+
+
+############################################################
+testsuite/typecheck/duplicateconstraint1.dsa
+############################################################
+
+abstract A<<T>> {}
+
+
+
+class C<<X,Y,Z>> where X implements A<<Y>>, A<<Z>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+The following type constraints appear more than once:
+X implements A
+
+
+############################################################
+testsuite/typecheck/duplicateconstraint2.dsa
+############################################################
+
+abstract A<<V>> extends Eq<<V>> {}
+
+class C<<T>> where T implements Eq<<T>>, A<<T>>{
+    T x;   
+    function init() -> Null {
+        if (self.x == self.x) {}
+    }
+}
+
+TYPE ERROR
+In method init of class C:
+In statement 'if (self.x == self.x) {...}'
+Equality comparison not supported for type T
+Left operand: self.x
+Right operand: self.x
+(Type variable T implements Eq multiple times)
+
+
+############################################################
+testsuite/typecheck/duplicatefield.dsa
+############################################################
+
+class C {
+    Int x;
+    Float x;
+    function init() -> Null {}
+}
+
+TYPE ERROR
+The following fields in class C are declared more than once: x
+
+
+############################################################
+testsuite/typecheck/duplicatefunction.dsa
+############################################################
+
+function main() -> Int {
+  return 1;
+}
+
+function main() -> Int {
+  return 2;
+}
+
+TYPE ERROR
+The following functions are defined more than once: main
+
+
+############################################################
+testsuite/typecheck/duplicateimplementation.dsa
+############################################################
+
+abstract A {
+    function x() -> Char;
+}
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of A {
+    function x() -> Char { return 'a'; }
+    function x() -> Char { return 'b'; }
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+Instance C of A defines duplicate methods: x
+
+
+############################################################
+testsuite/typecheck/duplicateinstance.dsa
+############################################################
+
+abstract A<<T>> {
+
+}
+
+class C<<T,U>> {
+    function init() -> Null {}
+}
+
+instance C of A<<T>> {
+
+}
+
+instance C of A<<U>> {
+    
+}
+
+TYPE ERROR
+The following instances are defined more than once: instance C of A
+
+
+############################################################
+testsuite/typecheck/duplicatemethod1.dsa
+############################################################
+
+class C {
+    function init() -> Null {}
+    function f() -> Null {}
+    function f() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+The following methods in class C are defined more than once: f
+
+
+############################################################
+testsuite/typecheck/duplicatemethod2.dsa
+############################################################
+
+abstract A {
+    function x() -> Char;
+}
+
+class C {
+    function init() -> Null {}
+    function x() -> Char { return 'a'; }
+}
+
+instance C of A {
+    function x() -> Char { return 'b'; }
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+The following method(s) defined in class C are also defined in abstract A (or its supertype hierarchy): x
+
+
+############################################################
+testsuite/typecheck/duplicatemethod3.dsa
+############################################################
+
+abstract A1 {
+    function x() -> Char;
+}
+
+abstract A2 {
+    function x() -> Char;
+}
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of A1 {
+    function x() -> Char { return 'a'; }
+}
+
+instance C of A2 {
+    function x() -> Char { return 'b'; }
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+Class C implements multiple abstracts defining method(s): x
+
+
+############################################################
+testsuite/typecheck/duplicatemethod4.dsa
+############################################################
+
+abstract A1 {
+    function x() -> Char;
+}
+
+abstract A2 extends A1 {
+    function y() -> Char;
+}
+
+class C {
+    function init() -> Null {}
+    function x() -> Char { return 'a'; }
+}
+
+instance C of A2 {
+    function x() -> Char { return 'b'; }
+    function y() -> Char { return 'y';}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+The following method(s) defined in class C are also defined in abstract A2 (or its supertype hierarchy): x
+
+
+############################################################
+testsuite/typecheck/duplicatemethod5.dsa
+############################################################
+
+abstract A1 {
+    function foo () -> Null;
+}
+
+abstract A2 {
+    function foo () -> Null;
+}
+
+class C<<T>> where T implements A1, A2 {
+    T x;   
+    function init() -> Null {
+        self.x.foo();
+    }
+}
+
+TYPE ERROR
+In method init of class C:
+In statement 'self.x.foo();'
+Type variable T implements multiple abstracts containing method foo: A1, A2
+
+
+############################################################
+testsuite/typecheck/duplicateparam1.dsa
+############################################################
+
+function f(Int x, Int x) -> Int {
+   return x;
+}
+
+function main() -> Int {
+   return 1;
+}
+
+TYPE ERROR
+In function f, the following parameter names are used more than once: x
+
+
+############################################################
+testsuite/typecheck/duplicateparam2.dsa
+############################################################
+
+class C {
+   function init() -> Null {}
+   function foo(Int x, Float x) -> Float { return x + x; }
+}
+
+function main() -> Int {
+   return 1;
+}
+
+TYPE ERROR
+In method foo of class C, the following parameter names are used more than once: x
+
+
+############################################################
+testsuite/typecheck/duplicatesig1.dsa
+############################################################
+
+abstract A {
+    function x() -> Char;
+    function x() -> Char;
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+Abstract A defines the following methods more than once: x
+
+
+############################################################
+testsuite/typecheck/duplicatesig2.dsa
+############################################################
+
+abstract A1 {
+    function x() -> Char;
+}
+
+abstract A2 extends A1 {
+    function x() -> Char;
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+The following methods in abstract A2 were already defined in its supertype hierarchy: x
+
+
+############################################################
+testsuite/typecheck/duplicatetypeparams1.dsa
+############################################################
+
+abstract A<<T,T,T>> {
+
+}
+
+instance C of A<<Int,Bool,Int>> {
+    
+}
+
+class C {
+    function init() -> Null {} 
+}
+
+TYPE ERROR
+Duplicate type parameters in definition of abstract type A: T
+
+
+############################################################
+testsuite/typecheck/duplicatetypeparams2.dsa
+############################################################
+
+function foo<<A,B,B,C,B>>() -> Null {}
+
+
+
+function main() -> Int {
+    foo<<Int, Bool, Bool, Char, Bool>>();
+    return 1;
+}
+
+TYPE ERROR
+Duplicate type parameters in definition of function foo: B
+
+
+############################################################
+testsuite/typecheck/duplicatetypeparams3.dsa
+############################################################
+
+class C<<A,D,B,D>> where A implements Eq<<A>> {
+    function init() -> Null {}
+}
+
+
+TYPE ERROR
+Duplicate type parameters in definition of class C: D
+
+
+############################################################
+testsuite/typecheck/extendself.dsa
+############################################################
+
+abstract A extends A {}
+
+function main() -> Int { return 1; }
+
+TYPE ERROR
+Detected cyclic abstract inheritance involving A
+
+
+############################################################
+testsuite/typecheck/extrainstancemethod.dsa
+############################################################
+
+abstract A { function a() -> Null; }
+
+class C { function init() -> Null {} }
+
+instance C of A {
+    function a() -> Null { return; }
+    function b() -> Null { return; }
+}
+
+function main() -> Int { return 0; }
+
+TYPE ERROR
+Instance C of A defines extra methods: b
+
+
+############################################################
+testsuite/typecheck/falselessthantrue.dsa
+############################################################
+
+function main() -> Int {
+    Bool f_lt_t = false < true;
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Bool f_lt_t = false < true;'
+Comparison not supported between Bool and Bool
+Left operand (Bool): false
+Right operand (Bool): true
+
+
+############################################################
+testsuite/typecheck/fieldaccess.dsa
+############################################################
+
+class C {
+    Int x;
+    function init(Int a) -> Null { x = a; }
+}
+
+function main() -> Int {
+    return 1;
+}
+
+
+TYPE ERROR
+In method init of class C:
+In statement 'x = a;'
+Variable x not in scope
+
+
+############################################################
+testsuite/typecheck/float2intassignment.dsa
+############################################################
+
+function main() -> Int {
+    Int x;
+    x = 1.0;
+    return 1 ;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'x = 1.0;'
+Expression with unexpected type: 1.0
+Expected: Int
+Got:      Float
+
+
+############################################################
+testsuite/typecheck/float2intcall.dsa
+############################################################
+
+function main() -> Int {
+    foo(1.0);
+    return 0 ;
+}
+
+function foo(Int x) -> Null { x = x + 1; }
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'foo(1.0);'
+Function foo is called with invalid arguments:
+foo(1.0)
+Expression with unexpected type: 1.0
+Expected: Int
+Got:      Float
+
+
+############################################################
+testsuite/typecheck/float2intdeclaration.dsa
+############################################################
+
+function main() -> Int {
+    Int x = 1.0;
+    return 0 ;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int x = 1.0;'
+Expression with unexpected type: 1.0
+Expected: Int
+Got:      Float
+
+
+############################################################
+testsuite/typecheck/floatindex.dsa
+############################################################
+
+function main() -> Int {
+    Array[Int] a = new Array[Int](3);
+    return a[1.0];
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return a[1.0];'
+Expression with unexpected type: 1.0
+Expected: Int
+Got:      Float
+
+
+############################################################
+testsuite/typecheck/floatlength.dsa
+############################################################
+
+function main() -> Int {
+    Array[Int] a = new Array[Int](3.0);
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Array[Int] a = new Array[Int](3.0);'
+Expression with unexpected type: 3.0
+Expected: Int
+Got:      Float
+
+
+############################################################
+testsuite/typecheck/functionassignment.dsa
+############################################################
+
+function foo() -> Int {
+    return 0;
+}
+
+function bar() -> Int {
+    return 1;
+}
+
+function main() -> Int {
+    foo = bar;
+    return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'foo = bar;'
+Variable foo not in scope
+
+
+############################################################
+testsuite/typecheck/genericClassAsAbsSigArgument.dsa
+############################################################
+
+class LinkedSet<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+abstract Abs<<T>> {
+	function foo(LinkedSet<<T>>) -> Null; // LinkedSet<<T>> not well-formed
+}
+
+
+TYPE ERROR
+While checking the validity of argument types in method foo of abstract Abs:
+While checking if the type arguments of class LinkedSet<<T>> satisfy LinkedSet's constraints:
+Type variable T does not implement constraint Eq<<T>>
+
+
+############################################################
+testsuite/typecheck/indexing.dsa
+############################################################
+
+function main() -> Int {
+    Int arr;
+    return arr[0];
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return arr[0];'
+Indexing used for type other than String or Array: Int
+
+
+############################################################
+testsuite/typecheck/intequalsbool.dsa
+############################################################
+
+function main() -> Int {
+	if (1 == true) { return 1; }
+	return 0 ;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'if (1 == true) {...}'
+Equality comparison not supported between Int and Bool
+Left operand (Int): 1
+Right operand (Bool): true
+
+
+############################################################
+testsuite/typecheck/lessarguments1.dsa
+############################################################
+
+function main() -> Int {
+	Int x = foo();
+	return 0 ;
+}
+
+function foo(Int y)  -> Int{
+ return y;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int x = foo();'
+Function foo expects 1 argument(s), but was called with 0.
+
+
+############################################################
+testsuite/typecheck/lessarguments2.dsa
+############################################################
+
+function main() -> Int {
+	Int x = foo(1);
+	return 0 ;
+}
+
+function foo(Int y, Int z)  -> Int{
+ return y;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int x = foo(1);'
+Function foo expects 2 argument(s), but was called with 1.
+
+
+############################################################
+testsuite/typecheck/lessindices.dsa
+############################################################
+
+function main() -> Int {
+    Array[Array[Bool]] a = new Array[Array[Bool]](1);
+
+    if (a[0]) {}
+    
+    return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'if (a[0]) {...}'
+Expression with unexpected type: a[0]
+Expected: Bool
+Got:      Array[Bool]
+
+
+############################################################
+testsuite/typecheck/missinginstancemethod.dsa
+############################################################
+
+abstract A { function a() -> Null; }
+
+class C { function init() -> Null {} }
+
+instance C of A {
+
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+In instance C of A:
+Missing implementations for the following methods: a
+
+
+############################################################
+testsuite/typecheck/morearguments.dsa
+############################################################
+
+function main() -> Int {
+	Int x = foo(1,1);
+	return 0 ;
+}
+
+function foo(Int y)  -> Int{
+ return y;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int x = foo(1, 1);'
+Function foo expects 1 argument(s), but was called with 2.
+
+
+############################################################
+testsuite/typecheck/moreindexes.dsa
+############################################################
+
+function main() -> Int {
+    Array[Array[Bool]] a = new Array[Array[Bool]](1);
+
+    a[0] = new Array[Bool](1);
+
+    if (a[0][0][0]) {}
+    
+    return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'if (a[0][0][0]) {...}'
+Indexing used for type other than String or Array: Bool
+
+
+############################################################
+testsuite/typecheck/multipleerrors.dsa
+############################################################
+
+function main() -> Int {
+  // only the first detected error is reported
+  -foo(); // negation expression used as a statement; numerical negation applied to a boolean
+  Int x = "10"; // type mismatch
+  return 1;
+}
+
+function foo() -> Bool {
+}
+
+
+TYPE ERROR
+In (top-level) function main:
+In statement '-foo();'
+Invalid use of expression '-foo()' as statement
+Only function and method calls can be used as statements
+
+
+############################################################
+testsuite/typecheck/nameasstring.dsa
+############################################################
+
+function foo () -> Int { return 0; }
+
+function main () -> Int {
+  "foo";
+  foo();
+  return 0;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement '"foo";'
+Invalid use of expression '"foo"' as statement
+Only function and method calls can be used as statements
+
+
+############################################################
+testsuite/typecheck/nestederror.dsa
+############################################################
+
+function main() -> Int {
+    if (true) {
+        if (false) {
+            Int x;
+            return 1;
+        }
+        else {
+            while (false) {
+                return x;
+            }
+            return 2;
+        }
+    }
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'if (true) {...}'
+In statement 'if (false) {...} else {...}'
+In statement 'while (false) {...}'
+In statement 'return x;'
+Variable x not in scope
+
+
+############################################################
+testsuite/typecheck/noinit.dsa
+############################################################
+
+class C { }
+
+function main() -> Int { return 0; }
+
+TYPE ERROR
+No init method provided for class C
+
+
+############################################################
+testsuite/typecheck/notypeargs1.dsa
+############################################################
+
+function  foo<<T>>(T e) -> Null {}
+
+function main() -> Null {
+    foo(null);
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'foo(null);'
+Wrong number of type arguments for function foo
+Expected: 1
+Got:      0
+
+
+############################################################
+testsuite/typecheck/notypeargs2.dsa
+############################################################
+
+function  foo<<T>>(T e) -> Null {}
+
+class C<<T>> {
+    T e;
+    function init() -> Null {
+        foo(self.e);
+    }
+}
+
+TYPE ERROR
+In method init of class C
+In statement 'foo(self.e);'
+Wrong number of type arguments for function foo
+Expected: 1
+Got:      0
+
+
+############################################################
+testsuite/typecheck/redefineCmp.dsa
+############################################################
+
+abstract Cmp<<T>> {
+    function lt(T) -> Bool;
+}
+
+TYPE ERROR
+Redefinition of built-in abstract Cmp
+
+
+############################################################
+testsuite/typecheck/redefineEq.dsa
+############################################################
+
+abstract Eq<<T>> {
+    function eq(T) -> Bool;
+}
+
+TYPE ERROR
+Redefinition of built-in abstract Eq
+
+
+############################################################
+testsuite/typecheck/redefinefloor.dsa
+############################################################
+
+function floor() -> Null {}
+
+TYPE ERROR
+Redefinition of built-in function floor
+
+
+############################################################
+testsuite/typecheck/redefineHashable.dsa
+############################################################
+
+abstract Hashable<<T>> {
+    function hashCode() -> Int;
+}
+
+TYPE ERROR
+Redefinition of built-in abstract Hashable
+
+
+############################################################
+testsuite/typecheck/redefineord.dsa
+############################################################
+
+function ord(Char c) -> Int {
+    return 0;
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+Redefinition of built-in function ord
+
+
+############################################################
+testsuite/typecheck/redefinerandom.dsa
+############################################################
+
+function random<<T>>(T n) -> Int {
+    if (n == null) {
+        return ord('n') + ord('u') + ord('l') + ord('l');
+    } else {
+        return ord('n') + ord('o') + ord('t') + ord(' ') +
+                ord('n') + ord('u') + ord('l') + ord('l');
+    }
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+Redefinition of built-in function random
+
+
+############################################################
+testsuite/typecheck/samename.dsa
+############################################################
+
+abstract SameName {
+
+}
+
+class SameName {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}
+
+TYPE ERROR
+The following names are used both as class names and abstract names: SameName
+
+
+############################################################
+testsuite/typecheck/scopeblock.dsa
+############################################################
+
+function main() -> Int {
+    {
+        Int a = 1;
+    }
+    return a;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return a;'
+Variable a not in scope
+
+
+############################################################
+testsuite/typecheck/scopefunction.dsa
+############################################################
+
+function main() -> Int {
+    Int a = 1;
+    return f();
+}
+
+function f() -> Int {
+    return a;
+}
+
+TYPE ERROR
+In (top-level) function f:
+In statement 'return a;'
+Variable a not in scope
+
+
+############################################################
+testsuite/typecheck/stringimmutability.dsa
+############################################################
+
+function main() -> Int {
+    String e = "EEEEEE";
+    e[0] = 'y';
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'e[0] = 'y';'
+Indexed assignment not supported for Strings (due to immutability)
+
+
+############################################################
+testsuite/typecheck/stringlengthassignment.dsa
+############################################################
+
+function main() -> Int {
+    String s;
+    s.length = 3;
+
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 's.length = 3;'
+Assignment to special 'length' field of Strings and Arrays not supported
+
+
+############################################################
+testsuite/typecheck/stringplusstring.dsa
+############################################################
+
+function main() -> String {
+    String s1 = "Hello";
+    String s2 = "World";
+    
+    return s1 + " " + s2 + "!";
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return s1 + " " + s2 + "!";'
+While checking expression 's1 + " "'
+Additive operations not supported between String and String
+Left operand (String): s1
+Right operand (String): " "
+
+
+############################################################
+testsuite/typecheck/subtypemethodcall.dsa
+############################################################
+
+abstract A {}
+
+class C {
+    Int x;
+    function init(Int x) -> Null { self.x = x; }
+    function getX() -> Int { return self.x; }
+}
+
+instance C of A {}
+
+function main() -> Int {
+    A a = new C(1);
+    
+    Int x = a.getX();
+    
+    return x;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int x = a.getX();'
+Abstract type A has no method named getX
+
+
+############################################################
+testsuite/typecheck/supertype2subtype.dsa
+############################################################
+
+abstract A { }
+
+abstract B extends A { }
+
+
+function f(A a) -> Null {
+    B b = a;
+}
+
+function main () -> Int {
+    return 0;
+}
+
+TYPE ERROR
+In (top-level) function f:
+In statement 'B b = a;'
+Expression with unexpected type: a
+Expected: B
+Got:      A
+
+
+############################################################
+testsuite/typecheck/typevarshadowing1.dsa
+############################################################
+
+abstract A {}
+
+abstract B<<A>> {}
+
+function main() -> Int {
+    B<<A>> x;
+    return 1;
+}
+
+TYPE ERROR
+In definition of abstract type B:
+Type variable A shadows the abstract type A
+
+
+############################################################
+testsuite/typecheck/typevarshadowing2.dsa
+############################################################
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of Eq<<C>> {
+    function eq(C other) -> Bool { return true; }
+}
+
+class D<<C>> where C implements Eq<<C>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    D<<C>> x;
+    return 1;
+}
+
+TYPE ERROR
+In definition of class D:
+Type variable C shadows the class type C
+
+
+############################################################
+testsuite/typecheck/typevarshadowing3.dsa
+############################################################
+
+abstract A { function foo() -> Null; }
+
+function main<<A>>() -> Int {
+    
+    A x;
+    x.foo();
+    
+    return 1;
+}
+
+TYPE ERROR
+In definition of function main:
+Type variable A shadows the abstract type A
+
+
+############################################################
+testsuite/typecheck/undefinedimplementsabstract.dsa
+############################################################
+
+abstract A {}
+
+instance NoClass of Abs {}
+
+function main() -> Int { return 0; }
+
+TYPE ERROR
+The following classes are undefined, but are declared to instantiate an abstract: NoClass
+
+
+############################################################
+testsuite/typecheck/unknownfield.dsa
+############################################################
+
+class C {
+    Int x;
+    function init() -> Null { self.x = 0; }
+}
+
+
+function main() -> Int {
+    C c = new C();
+
+    return c.y;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return c.y;'
+Class C has no field named y
+
+
+############################################################
+testsuite/typecheck/unknownfunction.dsa
+############################################################
+
+function main() -> Int {
+    Int x = f();
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Int x = f();'
+Call to unknown function f
+
+
+############################################################
+testsuite/typecheck/unknownmethod1.dsa
+############################################################
+
+class C {
+    function init() -> Null {}
+}
+
+
+function main() -> Int {
+    C c = new C();
+
+    return c.getX();
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'return c.getX();'
+Class C has no method named getX
+
+
+############################################################
+testsuite/typecheck/unknownmethod2.dsa
+############################################################
+
+abstract A {}
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of A {}
+
+function main() -> Int {
+    A a = new C();
+    
+    a.absMethod();
+    
+    return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'a.absMethod();'
+Abstract type A has no method named absMethod
+
+
+############################################################
+testsuite/typecheck/unknownmethod3.dsa
+############################################################
+
+class C<<T>> {
+    T x;   
+    function init() -> Null {
+        self.x.foo();
+    }
+}
+
+TYPE ERROR
+In method init of class C:
+In statement 'self.x.foo();'
+Type variable T implements no abstracts containing a method named foo
+
+
+############################################################
+testsuite/typecheck/unknowntype1.dsa
+############################################################
+
+function main() -> Int { 
+    Unknown x = new Unknown();
+    return 1;
+}
+
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'Unknown x = new Unknown();'
+While checking validity of type Unknown:
+Unknown type: Unknown
+
+
+############################################################
+testsuite/typecheck/unknowntype2.dsa
+############################################################
+
+class IntC {
+    Int x;
+    function init(Int x) -> Null {
+        self.x = x;
+    }
+
+    function get() -> Int {
+        return self.x;
+    }
+}
+
+class BoolC {
+    Bool x;
+    function init(Bool x) -> Null {
+        self.x = x;
+    }
+
+    function get() -> Bool {
+        return self.x;
+    }
+}
+
+function main() -> Int {
+    Int x = (new IntC(4)).get() - new IntC((new IntC(3)).get()).get();
+    if (x == 1 and new BoolC(false)) {
+        return 0;
+    } else {
+        return (new IntC(1 + (new IntD(0)).get()));      // IntD
+    }
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'if (x == 1 and new BoolC(false)) {...} else {...}'
+In statement 'return new IntC(1 + new IntD(0).get());'
+While checking validity of type IntD in allocation expression
+new IntD(0)
+Unknown type: IntD
+
+
+############################################################
+testsuite/typecheck/unknowntype3.dsa
+############################################################
+
+function f <<A>>() -> Null {}
+
+function main() -> Int {
+    f<<Unknown>>();
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'f<<Unknown>>();'
+While checking validity of type arguments of function call f<<Unknown>>()
+While checking the validity of type Unknown
+Unknown type: Unknown
+
+
+############################################################
+testsuite/typecheck/unknowntype4.dsa
+############################################################
+
+abstract A<<T>> {}
+
+class C<<T>> {
+    function init() -> Null {}
+}
+
+instance C of A<<Unknown>> {}
+
+TYPE ERROR
+In instance C of A:
+While checking the type arguments of A<<Unknown>>:
+Unknown type: Unknown
+
+
+############################################################
+testsuite/typecheck/unknowntypevar1.dsa
+############################################################
+
+abstract A<<T>> {}
+
+abstract B<<T>> extends A<<Unknown>> {}
+
+TYPE ERROR
+Abstract B extends abstract A with invalid type parameters
+Type variables not in scope: Unknown
+
+
+############################################################
+testsuite/typecheck/unknowntypevar2.dsa
+############################################################
+
+abstract A<<T>> {}
+
+class C<<T>> where Unbound implements A<<T>> {
+    function init() -> Null {}
+}
+
+TYPE ERROR
+While checking the validity of constraints in class C:
+Class C contains constraints on unbound type variables: Unbound
+
+
+############################################################
+testsuite/typecheck/unknowntypevar3.dsa
+############################################################
+
+abstract A<<T>> {}
+
+function f <<T>>() -> Null where Unbound implements A<<T>> {}
+
+TYPE ERROR
+While checking the validity of constraints in function f:
+Function f contains constraints on unbound type variables: Unbound
+
+
+############################################################
+testsuite/typecheck/unknownvar.dsa
+############################################################
+
+function main() -> Int {
+    x = 'e';
+	return 0 ;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'x = 'e';'
+Variable x not in scope
+
+
+############################################################
+testsuite/typecheck/varassignment.dsa
+############################################################
+
+function main() -> Int {
+        Int x;
+        x = true;
+        return 1;
+}
+
+TYPE ERROR
+In (top-level) function main:
+In statement 'x = true;'
+Expression with unexpected type: true
+Expected: Int
+Got:      Bool
+
+
+############################################################
+testsuite/typecheck/wrongtypeargs.dsa
+############################################################
+
+abstract A<<T>> {}
+
+class C<<T>> where T implements A<<A<<T>>>> {
+    function init() -> Null {}
+}
+
+class X {
+    function init() -> Null {}
+}
+
+instance X of A<<X>> {}
+
+function f(C<<X>> x) -> Null { }
+
+TYPE ERROR
+While checking the validity of argument types in function f:
+While checking if the type arguments of class C<<X>> satisfy C's constraints:
+Class X does not implement A<<A<<X>>>> required by C

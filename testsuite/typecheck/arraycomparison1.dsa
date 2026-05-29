@@ -1,0 +1,11 @@
+class C<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+
+function main() -> Int {
+
+    C<<Array[Int]>> x;
+
+    return 1;
+}

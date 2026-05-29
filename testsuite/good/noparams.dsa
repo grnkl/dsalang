@@ -1,0 +1,9 @@
+function main() -> Int {
+ Int x = foo();
+ return x ;
+
+}
+
+function foo() -> Int {
+ return 10;
+}

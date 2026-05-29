@@ -1,0 +1,16 @@
+abstract A<<K>> {}
+
+class C<<T,V>> where T implements A<<T>> {
+    function init() -> Null {}
+}
+
+abstract B<<T1,T2>> extends A<<T1>> {}
+
+abstract D<<U1,U2>> extends B<<U1,U2>> {}
+
+function f(C<<D<<Int,Bool>>,Int>> x) -> Null {}
+
+
+function main() -> Int {
+    return 1;
+}

@@ -1,0 +1,7 @@
+function main() -> Int {
+    Float x = 3;
+    foo(1);
+    return 0 ;
+}
+
+function foo(Float x) -> Null { x = x + 1; }

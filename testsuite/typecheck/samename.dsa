@@ -1,0 +1,11 @@
+abstract SameName {
+
+}
+
+class SameName {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}

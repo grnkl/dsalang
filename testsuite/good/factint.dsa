@@ -1,0 +1,66 @@
+function main() -> Array[Int] {
+    Array[Int] results = new Array[Int](5);
+
+    results[0] = fac(10);
+    results[1] = rfac(10);
+    results[2] = mfac(10);
+    results[3] = ifac(10);
+
+    {
+        Int n = 10;
+        Int r = 1;
+        while (n > 0) {
+            r = r * n;
+            n = n - 1;
+        }
+        results[4] = r;
+    }
+
+    return results;
+}
+
+function fac(Int a) -> Int {
+    Int r;
+    Int n;
+
+    r = 1;
+    n = a;
+    while (n > 0) {
+        r = r * n;
+        n = n - 1;
+    }
+    return r;
+}
+
+function rfac(Int n) -> Int {
+    if (n == 0)
+        {return 1;}
+    else
+        {return n * rfac(n-1);}
+}
+
+function mfac(Int n) -> Int {
+    if (n == 0) {
+        return 1;
+    } else
+        {return n * nfac(n-1);}
+}
+
+function nfac(Int n) -> Int {
+    if (n != 0) {
+        return mfac(n-1) * n;
+    } else
+        {return 1;}
+}
+
+function ifac(Int n) -> Int { return ifac2f(1,n); }
+
+function ifac2f(Int l, Int h) -> Int {
+    if (l == h)
+        {return l;}
+    if (l > h)
+        {return 1;}
+    Int m;
+    m = (l + h) / 2;
+    return ifac2f(l,m) * ifac2f(m+1,h);
+}

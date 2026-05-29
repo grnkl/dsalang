@@ -1,0 +1,15 @@
+abstract A {}
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of A {}
+
+function main() -> Int {
+    A a = new C();
+    
+    a.absMethod();
+    
+    return 1;
+}

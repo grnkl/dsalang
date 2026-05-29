@@ -1,0 +1,10 @@
+function func() -> String {
+    return "func";
+}
+
+function main() -> String {
+
+    Int func = 0;
+
+    return func();
+}

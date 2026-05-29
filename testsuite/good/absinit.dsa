@@ -1,0 +1,17 @@
+/*
+These abstracts can be defined
+But no class can implement them
+*/
+
+abstract A1 {
+    function init() -> Null;
+}
+
+abstract A2 {
+    function init() -> Int;
+}
+
+
+function main() -> Int {
+    return 0;
+}

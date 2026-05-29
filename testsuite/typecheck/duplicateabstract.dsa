@@ -1,0 +1,7 @@
+abstract A<<T>> {
+
+}
+
+abstract A<<T,U>> {
+  
+}

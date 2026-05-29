@@ -1,0 +1,14 @@
+function main() -> Int {
+    if (true) {
+        if (false) {
+            Int x;
+            return 1;
+        }
+        else {
+            while (false) {
+                return x;
+            }
+            return 2;
+        }
+    }
+}

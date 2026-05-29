@@ -1,0 +1,362 @@
+function kruskal(Graph<<Int>> graph) -> Set<<EdgeEq>> {
+    Array[EdgeByW] edgesByW = allEdges(graph);
+    MinHeap<<EdgeByW>> edges = new MinHeap<<EdgeByW>>();
+    edges.buildHeap(edgesByW);
+    Set<<EdgeEq>> mst = new LinkedSet<<EdgeEq>>();
+    ParentPointerTree forest = new ParentPointerTree(graph.getSize());
+
+    while (not edges.isEmpty()) {
+        EdgeByW eW = edges.removeMin();
+        if (forest.find(eW.e.start) != forest.find(eW.e.end)) {
+            mst.add(new EdgeEq(eW.e));
+            if (mst.getSize() >= graph.getSize() - 1) {
+                return mst;
+            }
+            forest.union(eW.e.start, eW.e.end);
+        }
+    }
+}
+
+function allEdges(Graph<<Int>> graph) -> Array[EdgeByW] {
+    
+    Set<<EdgeEq>> allEdges = new LinkedSet<<EdgeEq>>();
+    for (Int v in graph.vertices().toArray()) {
+        for (Edge<<Int>> e in graph.outgoingEdges(v).toArray()) {
+            allEdges.add(new EdgeEq(e));
+        }
+    }
+    
+    Array[EdgeByW] arr = new Array[EdgeByW](allEdges.getSize());
+    Int i = 0;
+    for (EdgeEq edgeEq in allEdges.toArray()) {
+        arr[i] = new EdgeByW(edgeEq.e);
+        i = i + 1;
+    }
+    
+    return arr;
+}
+
+class EdgeEq {
+    Edge<<Int>> e;
+    
+    function init(Edge<<Int>> e) -> Null {
+        self.e = e;
+    }
+}
+
+// assume undirected edge: (v,w) == (w,v)
+instance EdgeEq of Eq<<EdgeEq>> {
+    function eq(EdgeEq other) -> Bool {
+        Bool d1 = (self.e.start == other.e.start) and (self.e.end == other.e.end);
+        Bool d2 = (self.e.start == other.e.end) and (self.e.end == other.e.start);
+        return d1 or d2;
+    }
+}
+
+class EdgeByW {
+    Edge<<Int>> e;
+    
+    function init(Edge<<Int>> e) -> Null {
+        self.e = e;
+    }
+}
+
+instance EdgeByW of Cmp<<EdgeByW>> {
+    function eq(EdgeByW other) -> Bool {
+        return self.e.weight == other.e.weight;
+    }
+
+    function lt(EdgeByW other) -> Bool {
+        return self.e.weight < other.e.weight;
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+abstract Graph<<V>> {
+    function getSize() -> Int;
+    function vertices() -> Collection<<V>>;
+    function outgoingEdges(V) -> Collection<<Edge<<V>>>>;
+}
+
+class Edge<<V>> {
+    V start;
+    V end;
+    Float weight;
+
+    function init(V start, V end) -> Null {
+        self.start = start;
+        self.end = end;
+        self.weight = 1.0;
+    }
+}
+
+abstract PriorityQueue<<T>> extends Collection<<T>> {
+    function add(T)      -> Null;
+    function removeMin() -> T;
+    function getMin()    -> T;
+}
+
+class MinHeap<<T>> where T implements Cmp<<T>> {
+    Array[T] heap;
+    Int size;
+
+    function init() -> Null {
+        self.heap = new Array[T](10);
+        self.size = 0;
+    }
+
+    function isLeaf(Int pos) -> Bool {
+        return pos >= self.size / 2;
+    }
+
+    function getLeftChild(Int pos) -> Int {
+        return 2 * pos + 1;
+    }
+
+    function getRightChild(Int pos) -> Int {
+        return 2 * pos + 2;
+    }
+
+    function getParent(Int pos) -> Int {
+        return (pos - 1) / 2;
+    }
+
+    function swap(Int i, Int j) -> Null {
+        T tmp = self.heap[i];
+        self.heap[i] = self.heap[j];
+        self.heap[j] = tmp;
+    }
+
+    function resizeHeap(Int newCapacity) -> Null {
+        Array[T] oldheap = self.heap;
+        self.heap = new Array[T](newCapacity);
+        for (Int i in range(0, self.size)) {
+            self.heap[i] = oldheap[i];
+        }
+    }
+
+    function siftUp(Int pos) -> Int {
+        while (pos > 0) {
+            Int parent = self.getParent(pos);
+            if (self.heap[pos] >= self.heap[parent]) {
+                return pos;
+            }
+            self.swap(pos, parent);
+            pos = parent;
+        }
+    }
+
+    function siftDown(Int pos) -> Int {
+        while (not self.isLeaf(pos)) {
+            Int child = self.getLeftChild(pos);
+            Int right = self.getRightChild(pos);
+            if (right < self.size and self.heap[right] < self.heap[child]) {
+                child = right;
+            }
+            if (self.heap[child] >= self.heap[pos]) {
+                return pos;
+            }
+            self.swap(pos, child);
+            pos = child;
+        }
+    }
+
+    function buildHeap(Array[T] array) -> Null {
+        self.heap = array;
+        self.size = self.heap.length;
+        Int mid = self.getParent(self.size-1);
+        for (Int i in range(mid,-1)) {
+            self.siftDown(i);
+        }
+    }
+}
+
+// methods toArray and getSize are not in the pseudocode
+instance MinHeap of PriorityQueue<<T>> {
+
+    function add(T elem) -> Null {
+        if (self.size >= self.heap.length) {
+            self.resizeHeap(self.heap.length * 2);
+        }
+        self.heap[self.size] = elem;
+        self.siftUp(self.size);
+        self.size = self.size + 1;
+    }
+
+    function removeMin() -> T {
+        T removed = self.heap[0];
+        self.swap(0,self.size-1);
+        self.size = self.size-1;
+        if (self.size > 0) {
+            self.siftDown(0);
+        }
+        return removed;
+    }
+
+    function getMin() -> T {
+        if (self.size > 0) {
+            return self.heap[0];
+        }
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        for (Int i in range(0,self.size)) {
+            elements[i] = self.heap[i];
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+}
+
+abstract Set<<T>> extends Collection<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}
+
+class SetNode<<T>> {
+    T elem;
+    SetNode<<T>> next;
+
+    function init(T elem, SetNode<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}
+
+class LinkedSet<<T>> where T implements Eq<<T>> {
+    SetNode<<T>> head;
+    Int size;
+
+    function init() -> Null {
+        self.head = null;
+        self.size = 0;
+    }
+}
+
+// methods toArray and getSize are not in the pseudocode
+instance LinkedSet of Set<<T>> {
+
+    function add(T elem) -> Null {
+        if (not self.contains(elem)) {
+            SetNode<<T>> newHead = new SetNode<<T>>(elem, self.head);
+            self.head = newHead;
+            self.size = self.size + 1;
+        }
+    }
+
+    function remove(T elem) -> Null {
+        SetNode<<T>> prev = null;
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                if (prev == null) {
+                    self.head = node.next;
+                } else {
+                    prev.next = node.next;
+                }
+                node.next = null;
+                self.size = self.size-1;
+                return;
+            }
+            prev = node;
+            node = node.next;
+        }
+    }
+
+    function contains(T elem) -> Bool {
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                return true;
+            }
+            node = node.next;
+        }
+        return false;
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        SetNode<<T>> node = self.head;
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+}
+
+class ParentPointerTree {
+    Array[Int] array;
+    Array[Int] weights; // not in the pseudocode, but used in weightedUnion
+
+    function init(Int size) -> Null {
+        self.array = new Array[Int](size);
+        for (Int i in range(0,size)) {
+            self.array[i] = -1;
+        }
+    }
+
+    function union(Int a, Int b) -> Null {
+        Int root1 = self.find(a);
+        Int root2 = self.find(b);
+        if (root1 != root2) {
+            self.array[root1] = root2;
+        }
+    }
+
+    function find(Int current) -> Int {
+        while (self.array[current] != -1) {
+            current = self.array[current];
+        }
+        return current;
+    }
+
+    // named "union" in the pseudocode
+    function weightedUnion(Int a, Int b) -> Null {
+        Int root1 = self.find(a);
+        Int root2 = self.find(b);
+        if (root1 != root2) {
+            if (self.weights[root2] > self.weights[root1]) {
+                self.array[root1] = root2;
+                self.weights[root2] = self.weights[root2] + self.weights[root1];
+            } else {
+                self.array[root2] = root1;
+                self.weights[root1] = self.weights[root1] + self.weights[root2];
+            }
+        }
+    }
+
+    // named "find" in the pseudocode
+    function findWithPathCompression(Int current) -> Int {
+        if (self.array[current] == -1) {
+            return current;
+        } else {
+            self.array[current] = self.find(self.array[current]);
+            return self.array[current];
+        }
+    }
+}

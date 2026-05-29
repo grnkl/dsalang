@@ -1,0 +1,18 @@
+function binarySearch<<A>>(Array[A] arr, A val) -> Int
+where A implements Cmp<<A>> {
+    Int low = 0;
+    Int high = arr.length - 1;
+    while (low <= high) {
+        Int mid = (low + high) / 2;
+        if (arr[mid] < val) {
+            low = mid + 1;
+        } else {
+            if (arr[mid] > val) {
+                high = mid + 1;
+            } else {
+                return mid;
+            }
+        }
+    }
+    return null;
+}

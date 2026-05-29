@@ -1,0 +1,5 @@
+function main() -> Char {
+    String s = "abc";
+    Char b = s[1];
+    return b;
+}

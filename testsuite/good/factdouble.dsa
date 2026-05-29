@@ -1,0 +1,11 @@
+function main() -> Float {
+    return dfac(10.0);
+}
+
+function dfac(Float n) -> Float {
+    if (n == 0.0) {
+        return 1.0;
+    } else {
+        return n * dfac(n-1.0);
+    }
+}

@@ -1,0 +1,11 @@
+class C {
+    Int x;
+    function init() -> Null { self.x = 0; }
+}
+
+
+function main() -> Int {
+    C c = new C();
+
+    return c.y;
+}

@@ -1,0 +1,23 @@
+class Vector {
+    Array[Int] v;
+
+    function init(Int n) -> Null {
+        self.v = new Array[Int](n);
+    }
+
+    function getV() -> Array[Int] {
+        return self.v;
+    }
+
+    function getAt(Int i) -> Int {
+        return self.v[i];
+    }
+}
+
+function main() -> Int {
+    Vector v = new Vector(1);
+
+    v.getV()[0] = 90;
+
+    return v.getAt(0);
+}

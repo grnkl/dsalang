@@ -1,0 +1,8 @@
+abstract A {
+    function x() -> Char;
+    function x() -> Char;
+}
+
+function main() -> Int {
+    return 1;
+}

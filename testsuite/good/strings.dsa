@@ -1,0 +1,6 @@
+function main() -> Array[String] {
+    Array[String] arr = new Array[String](2);
+    arr[0] = "hello /*";
+    arr[1] = "*/ world";
+    return arr;
+}

@@ -1,0 +1,10 @@
+class C {
+
+    function init() -> Null {
+        if (1.0 <= 4 - 3 % 3 != 1.0 <= 4 - 3 % 3 | 3) {}
+    }
+}
+
+function main() -> Int {
+    return 1;
+}

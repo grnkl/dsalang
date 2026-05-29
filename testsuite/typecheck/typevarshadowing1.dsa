@@ -1,0 +1,8 @@
+abstract A {}
+
+abstract B<<A>> {}
+
+function main() -> Int {
+    B<<A>> x;
+    return 1;
+}

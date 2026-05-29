@@ -1,0 +1,4 @@
+function main() -> Int {
+    String x = 'abc';
+    return 1;
+}

@@ -1,0 +1,9 @@
+abstract A { function foo() -> Null; }
+
+function main<<A>>() -> Int {
+    
+    A x;
+    x.foo();
+    
+    return 1;
+}

@@ -1,0 +1,19 @@
+function foo<<T>>(T e) -> Null where T implements Eq<<T>> {
+    if (e.eq(e)) { return; }
+}
+
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of Eq<<C>> {
+    function eq(C other) -> Bool {
+        return true;
+    }
+}
+
+function main() -> Int {
+    foo<<C>>(new C());
+    return 0;
+}

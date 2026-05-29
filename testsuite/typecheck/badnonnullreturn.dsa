@@ -1,0 +1,3 @@
+function main() -> Null {
+     return 1;
+}

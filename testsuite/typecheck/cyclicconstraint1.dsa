@@ -1,0 +1,7 @@
+class C<<T>> where T implements Abs<<C<<T>>>> {
+    function init() -> Null {}
+}
+
+abstract Abs<<T>> {
+
+}

@@ -1,0 +1,12 @@
+class C {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    C c;
+
+    if (c == null) {
+        return 0;
+    }
+    return 1;
+}

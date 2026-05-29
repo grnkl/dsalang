@@ -1,0 +1,40 @@
+function main() -> Array[Int] {
+    Array[Int] results = new Array[Int](9);
+    
+    Int ri = 0;
+    Int i = 100;
+    {
+        Int i = 3;
+        results[ri] = i;
+        ri = ri + 1;
+    }
+
+    results[ri] = i;
+    ri = ri + 1;
+
+    while (i > 98) {
+        i = i - 1;
+        results[ri] = i;
+        ri = ri + 1;
+
+        Int i = i + 5; // rhs i refers to outer i
+        results[ri] = i;
+        ri = ri + 1;
+    }
+
+    results[ri] = i;
+    ri = ri + 1;
+
+    if (i > 10) {
+        Int i = 10;
+        results[ri] = i;
+        ri = ri + 1;
+    } else {
+        return null; // unreachable
+    }
+
+    results[ri] = i;
+    ri = ri + 1;
+
+    return results;
+}

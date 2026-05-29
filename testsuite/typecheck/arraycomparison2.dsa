@@ -1,0 +1,12 @@
+function main() -> Int {
+
+    Array[Int] x = new Array[Int](1);
+    Array[Int] y = new Array[Int](1);
+
+    x[0] = 0;
+    y[0] = 0;
+
+    if (x <= y) { return 1; }
+
+    return 1;
+}

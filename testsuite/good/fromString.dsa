@@ -1,0 +1,21 @@
+function fromString (String s) -> Array[Char] {
+    Int length = s.length;
+    Array[Char] arr = new Array[Char](length);
+
+    Int i = 0;
+    for (Char c in s) {
+        arr[i] = c;
+        i = i + 1;
+    }
+    return arr;
+}
+
+function main() -> String {
+    String s = "teeest1230";
+    
+    if (fromString(s).length != s.length) {
+        return ":(";
+    }
+
+    return new String(fromString(s));
+}

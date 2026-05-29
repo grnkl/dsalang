@@ -1,0 +1,14 @@
+function main () -> Bool {
+  return iseven(17) ;
+}
+
+function iseven (Int n) -> Bool {
+  if (n > 0){
+    return iseven (n-2) ;
+  }else{
+    if (n < 0)
+      {return false ;}
+    else
+      {return true ;}
+  }
+}

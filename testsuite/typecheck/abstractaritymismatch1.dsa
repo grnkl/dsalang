@@ -1,0 +1,11 @@
+abstract Abs<<T>> {
+
+}
+
+class C<<M,V>> where V implements Eq<<V,V>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}

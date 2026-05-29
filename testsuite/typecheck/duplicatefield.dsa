@@ -1,0 +1,5 @@
+class C {
+    Int x;
+    Float x;
+    function init() -> Null {}
+}

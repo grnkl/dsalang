@@ -1,0 +1,5 @@
+abstract A<<T>> {}
+
+class C<<T>> where Unbound implements A<<T>> {
+    function init() -> Null {}
+}

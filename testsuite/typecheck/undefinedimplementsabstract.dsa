@@ -1,0 +1,5 @@
+abstract A {}
+
+instance NoClass of Abs {}
+
+function main() -> Int { return 0; }

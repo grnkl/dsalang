@@ -1,0 +1,9 @@
+function main() -> Int {
+    String x = foo("abc);
+    return 1;
+}
+
+
+function foo(String s) -> String {
+    return s;
+}

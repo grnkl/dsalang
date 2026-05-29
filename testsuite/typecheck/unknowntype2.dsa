@@ -1,0 +1,30 @@
+class IntC {
+    Int x;
+    function init(Int x) -> Null {
+        self.x = x;
+    }
+
+    function get() -> Int {
+        return self.x;
+    }
+}
+
+class BoolC {
+    Bool x;
+    function init(Bool x) -> Null {
+        self.x = x;
+    }
+
+    function get() -> Bool {
+        return self.x;
+    }
+}
+
+function main() -> Int {
+    Int x = (new IntC(4)).get() - new IntC((new IntC(3)).get()).get();
+    if (x == 1 and new BoolC(false)) {
+        return 0;
+    } else {
+        return (new IntC(1 + (new IntD(0)).get()));      // IntD
+    }
+}

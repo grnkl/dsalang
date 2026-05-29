@@ -1,0 +1,11 @@
+abstract A<<T>> {}
+
+
+
+class C<<X,Y,Z>> where X implements A<<Y>>, A<<Z>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}

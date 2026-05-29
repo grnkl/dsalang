@@ -1,0 +1,16 @@
+abstract Map<<K,V>> {
+
+}
+
+
+class Edge <<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+class Graph<<M,V>> where V implements Eq<<V>> and M implements Map<<V,Edge<<V>>>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 0;
+}

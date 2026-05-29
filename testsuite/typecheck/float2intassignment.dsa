@@ -1,0 +1,5 @@
+function main() -> Int {
+    Int x;
+    x = 1.0;
+    return 1 ;
+}

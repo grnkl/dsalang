@@ -1,0 +1,6 @@
+function main() -> Int {
+    Array[Int] arr;
+    arr.length = 3;
+
+    return 1;
+}

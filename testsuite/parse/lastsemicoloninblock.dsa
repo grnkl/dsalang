@@ -1,0 +1,9 @@
+function main() -> Null {
+    Int i = 0;
+    if (true) {
+        i = i - 1;
+        while (false) {}; // while statment followed by the empty statment
+        i = i + 1
+    }
+    return 0;
+}

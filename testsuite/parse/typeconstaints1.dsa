@@ -1,0 +1,3 @@
+function f<<A,B>>() -> Null where A implements Eq<<A>>, B implements Eq<<B>> {
+    return;
+}

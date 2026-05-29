@@ -1,0 +1,13 @@
+abstract A<<T>> {}
+
+class C<<T>> where T implements A<<A<<T>>>> {
+    function init() -> Null {}
+}
+
+class X {
+    function init() -> Null {}
+}
+
+instance X of A<<X>> {}
+
+function f(C<<X>> x) -> Null { }

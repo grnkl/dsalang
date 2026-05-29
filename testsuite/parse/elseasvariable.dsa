@@ -1,0 +1,4 @@
+function main() -> Int {
+    Bool else;
+    return 1;
+}

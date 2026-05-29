@@ -1,0 +1,10 @@
+abstract A<<T>> {}
+
+class C {
+    function init() -> Null {}
+    function f() -> A<<Unknown, String>> {}
+}
+
+function main() -> Int {
+    return 1;
+}

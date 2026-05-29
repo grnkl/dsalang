@@ -1,0 +1,4 @@
+function main() -> Int {
+    Int arr;
+    return arr[0];
+}

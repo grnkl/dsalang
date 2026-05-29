@@ -1,0 +1,7 @@
+function main() -> Int {
+    
+    for (Int x in new Array[Bool](2)) {
+        Bool y = x == null;
+    }
+
+}

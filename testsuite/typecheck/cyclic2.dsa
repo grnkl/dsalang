@@ -1,0 +1,13 @@
+abstract Abs1<<A>> extends Abs2<<A>> {
+
+}
+
+abstract Abs2<<B>> extends Abs3<<B>> {
+    
+}
+
+abstract Abs3<<C>> extends Abs1<<C>> {
+    
+}
+
+function main() -> Int { return 1; }

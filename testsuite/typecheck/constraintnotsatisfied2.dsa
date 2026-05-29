@@ -1,0 +1,10 @@
+abstract A<<X>> {}
+
+class C<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+
+class D<<V>> where V implements A<<C<<V>>>> {
+    function init() -> Null {}
+}

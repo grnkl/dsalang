@@ -1,0 +1,15 @@
+abstract Abs<<T>> {
+
+}
+
+class C1<<A>> {
+    function init() -> Null {}
+}
+
+class C2<<T>> where T implements Abs<<C1<< Abs<<T,T>> >>>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    return 1;
+}

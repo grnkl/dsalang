@@ -1,0 +1,7 @@
+abstract A1<<T>> {
+
+}
+
+abstract A2<<>> extends A1<<T>> {
+    
+}

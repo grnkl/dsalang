@@ -1,0 +1,8 @@
+abstract A<<V>> extends Eq<<V>> {}
+
+class C<<T>> where T implements Eq<<T>>, A<<T>>{
+    T x;   
+    function init() -> Null {
+        if (self.x == self.x) {}
+    }
+}

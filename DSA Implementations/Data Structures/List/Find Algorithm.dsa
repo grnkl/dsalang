@@ -1,0 +1,23 @@
+abstract List<<T>> extends Collection<<T>> {
+    function add(Int, T) -> Null;
+    function get(Int) -> T;
+    function set(Int, T) -> Null;
+    function remove(Int) -> T;
+}
+
+function find<<T>>(List<<T>> l, T k) -> Bool where T implements Eq<<T>> {
+    for (T n in l.toArray()) {
+        if (n == k) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}

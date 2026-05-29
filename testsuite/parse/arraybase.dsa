@@ -1,0 +1,4 @@
+function main() -> Int {
+  Array[1] a;
+  return 0;
+}

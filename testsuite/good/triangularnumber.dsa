@@ -1,0 +1,19 @@
+function sumArray(Array[Int] arr) -> Int {
+    Int sum = 0;
+    for (Int i in arr) {
+        sum = sum + i;
+    }
+    return sum;
+}
+
+function main() -> Bool {
+    Int n = floor(100*random()) + 1; // n in [1,100]
+    Array[Int] nats = new Array[Int](n);
+    Int i = 0;
+    while (i < n) {
+        nats[i] = i + 1;
+        i = i + 1;
+    }
+
+    return sumArray(nats) == n*(n+1)/2;
+}

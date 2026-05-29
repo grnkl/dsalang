@@ -1,0 +1,8 @@
+function  foo<<T>>(T e) -> Null {}
+
+class C<<T>> {
+    T e;
+    function init() -> Null {
+        foo(self.e);
+    }
+}

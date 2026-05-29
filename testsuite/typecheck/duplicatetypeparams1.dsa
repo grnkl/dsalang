@@ -1,0 +1,11 @@
+abstract A<<T,T,T>> {
+
+}
+
+instance C of A<<Int,Bool,Int>> {
+    
+}
+
+class C {
+    function init() -> Null {} 
+}

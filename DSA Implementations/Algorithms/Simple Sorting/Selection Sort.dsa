@@ -1,0 +1,19 @@
+function selectionSort<<A>>(Array[A] arr) -> Null where A implements Cmp<<A>> {
+    Int n = arr.length;
+    for (Int i in range(0,n)) {
+        Int minIndex = i;
+        for (Int j in range(i+1,n)) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        swap<<A>>(arr, i, minIndex);
+    }
+}
+
+// not defined in the pseudocode
+function swap<<A>>(Array[A] arr, Int i, Int j) -> Null {
+    A tmp  = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+}

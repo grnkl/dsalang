@@ -1,0 +1,7 @@
+function main() -> Char {
+    Char c = 'a';
+
+    for (Char c in "b") {}
+
+    return c;
+}

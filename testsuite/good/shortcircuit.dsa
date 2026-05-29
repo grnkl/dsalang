@@ -1,0 +1,19 @@
+function main() -> Array[Bool] {
+  Array[Bool] results = new Array[Bool](10);
+  results[0] = i2b(-1) and null;
+  results[1] = i2b(-2) and null;
+  results[2] = i2b(3) and i2b(-5);
+  results[3] = i2b(234234);
+  results[4] = i2b(-1) or i2b(0);
+  results[5] = i2b(-2) or i2b(1);
+  results[6] = i2b(3) or null;
+  results[7] = i2b(0);
+  results[8] = true;
+  results[9] = false;
+  return results ;
+}
+
+
+function i2b(Int i) -> Bool {
+  return i > 0;
+}

@@ -1,0 +1,5 @@
+function f <<A>>() -> Null {}
+
+function main() -> Int {
+    f<<Unknown>>();
+}

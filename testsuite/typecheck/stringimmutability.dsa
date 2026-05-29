@@ -1,0 +1,5 @@
+function main() -> Int {
+    String e = "EEEEEE";
+    e[0] = 'y';
+    return 1;
+}

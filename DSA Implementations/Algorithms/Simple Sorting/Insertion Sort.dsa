@@ -1,0 +1,17 @@
+function insertionSort<<A>>(Array[A] arr) -> Null where A implements Cmp<<A>> {
+    Int n = arr.length;
+    for (Int i in range(1,n)) {
+        Int j = i;
+        while (j > 0 and arr[j] < arr[j-1]) {
+            swap<<A>>(arr, j, j-1);
+            j = j - 1;
+        }
+    }
+}
+
+// not defined in the pseudocode
+function swap<<A>>(Array[A] arr, Int i, Int j) -> Null {
+    A tmp  = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+}

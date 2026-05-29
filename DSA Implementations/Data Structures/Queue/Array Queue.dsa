@@ -1,0 +1,79 @@
+abstract Queue<<T>> extends Collection<<T>> {
+    function enqueue(T) -> Null;
+    function dequeue()  -> T;
+    function peek()     -> T;
+}
+
+class ArrayQueue<<T>> {
+    Array[T] internalArray;
+    Int size;
+    Int front;
+    Int rear;
+
+    function init(Int capacity) -> Null {
+        self.internalArray = new Array[T](capacity);
+        self.size  = 0;
+        self.front = 0;
+        self.rear  = -1;
+    }
+
+    function nextPosition(Int i) -> Int {
+        return (i + 1) % self.internalArray.length;
+    }
+}
+
+// methods toArray, getSize, and peek are not in the pseudocode
+instance ArrayQueue of Queue<<T>> {
+    
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        for (Int i in range(0, self.size)) {
+            elements[i] = self.internalArray[i];
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function enqueue(T x) -> Null {
+        self.rear = self.nextPosition(self.rear);
+        self.internalArray[self.rear] = x;
+        self.size = self.size + 1;
+    }
+
+    function dequeue() -> T {
+        T result = self.internalArray[self.front];
+        self.internalArray[self.front] = null;
+        self.front = self.nextPosition(self.front);
+        self.size = self.size - 1;
+        return result;
+    }
+
+    function peek() -> T {
+        return self.internalArray[self.front];
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+class Node<<T>> {
+    T elem;
+    Node<<T>> next;
+
+    function init(T elem, Node<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}

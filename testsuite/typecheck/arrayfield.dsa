@@ -1,0 +1,5 @@
+function main() -> Int {
+    Array[Int] x = new Array[Int](4);
+    Int f = x.something;
+    return 0;
+}

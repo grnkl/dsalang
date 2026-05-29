@@ -1,0 +1,15 @@
+abstract A<<T>> {
+
+}
+
+class C<<T,U>> {
+    function init() -> Null {}
+}
+
+instance C of A<<T>> {
+
+}
+
+instance C of A<<U>> {
+    
+}

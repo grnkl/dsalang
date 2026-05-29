@@ -1,0 +1,11 @@
+abstract A1 {
+    function x() -> Char;
+}
+
+abstract A2 extends A1 {
+    function x() -> Char;
+}
+
+function main() -> Int {
+    return 1;
+}

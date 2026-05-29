@@ -1,0 +1,10 @@
+function main() -> Int {
+    
+    Int n = 4;
+    
+    if (n.eq(4)) {
+        return 0;
+    }
+
+    return 1;
+}

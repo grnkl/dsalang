@@ -1,0 +1,4 @@
+function main() -> Int {
+    Bool (not x);
+    return 1;
+}

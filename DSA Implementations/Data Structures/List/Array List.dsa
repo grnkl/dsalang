@@ -1,0 +1,73 @@
+abstract List<<T>> extends Collection<<T>> {
+    function add(Int, T) -> Null;
+    function get(Int) -> T;
+    function set(Int, T) -> Null;
+    function remove(Int) -> T;
+}
+
+class ArrayList<<T>> {
+    Array[T] internalArray;
+    Int size;
+
+    function init(Int capacity) -> Null {
+        self.internalArray = new Array[T](capacity);
+        self.size = 0;
+    }
+}
+
+// methods toArray and getSize are not in the pseudocode
+instance ArrayList of List<<T>> {
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        for (Int i in range(0, self.size)) {
+            elements[i] = self.internalArray[i];
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function get(Int i) -> T {
+        // assume 0 <= i < self.size
+        return self.internalArray[i];
+    }
+
+    function set(Int i, T x) -> Null {
+        // assume 0 <= i < self.size
+        self.internalArray[i] = x;
+    }
+    
+    function add(Int i, T x) -> Null { // assume 0 <= i <= size < internalArray.length
+        self.size = self.size + 1;
+        for (Int k in range(self.size-1, i)) {
+            self.internalArray[k] = self.internalArray[k-1];
+        }
+        self.internalArray[i] = x;
+    }
+
+    function remove(Int i) -> T {
+        // assume 0 <= i < size
+        T x = self.internalArray[i];
+        for (Int k in range(i+1, self.size)) {
+            self.internalArray[k-1] = self.internalArray[k];
+        }
+        self.size = self.size - 1;
+        self.internalArray[self.size] = null;
+        return x;
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}

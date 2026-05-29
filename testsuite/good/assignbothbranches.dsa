@@ -1,0 +1,10 @@
+function main () -> Int {
+  Int x;
+  Int y = 3;
+  if (3 > y) {
+    x = 1;
+  } else {
+    x = 0;
+  }
+  return x;
+}

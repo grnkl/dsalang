@@ -1,0 +1,7 @@
+function main() -> Int {
+    Int arr;
+
+    for (Int i in arr) {
+    }
+
+}

@@ -1,0 +1,16 @@
+function main () -> Array[Int] {
+    Array[Int] results = new Array[Int](5);
+
+    Int i = 0;
+    Int idx = 0;
+
+    while (i < 10) {
+        if (i % 2 == 0) {
+            results[idx] = i;
+            idx = idx + 1;
+        }
+        i = i + 1;
+    }
+
+    return results;
+}

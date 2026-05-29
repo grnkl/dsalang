@@ -1,0 +1,10 @@
+class C<<T>> {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+
+    C x;
+
+    return 1;
+}

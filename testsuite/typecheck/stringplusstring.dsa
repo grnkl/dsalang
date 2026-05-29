@@ -1,0 +1,6 @@
+function main() -> String {
+    String s1 = "Hello";
+    String s2 = "World";
+    
+    return s1 + " " + s2 + "!";
+}

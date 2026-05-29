@@ -1,0 +1,24 @@
+class C {
+
+    function init() -> Null { }
+
+    function f() -> Int {
+        return 1;
+    }
+
+    function g() -> Int {
+        return 2;
+    }
+
+}
+
+function main() -> Int {
+
+    C a = new C();
+
+    Int x = a.(f() + g());
+    Int y = a.(f() - 2);
+    Int z = a.(g() * x);
+
+    return 1;
+}

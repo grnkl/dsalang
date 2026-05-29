@@ -1,0 +1,5 @@
+abstract Set <<T>> where T implements Eq<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}

@@ -1,0 +1,12 @@
+abstract Abs1 {
+}
+
+abstract Abs2 extends Abs1 {
+}
+
+abstract Abs3 extends Abs2 extends Abs1 {
+}
+
+function main() -> Int {
+    return 1;
+}

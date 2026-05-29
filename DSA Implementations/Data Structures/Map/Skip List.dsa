@@ -1,0 +1,158 @@
+abstract Map<<K,V>> extends Collection<<K>> {
+    function put(K,V)       -> Null;
+    function get(K)         -> V;
+    function remove(K)      -> Null;
+    function containsKey(K) -> Bool;
+}
+
+class SkipNode<<K,V>> {
+    K key;
+    V value;
+    Array[SkipNode<<K,V>>] forward;
+
+    function init(K k, V v, Int level) -> Null {
+        self.key = k;
+        self.value = v;
+        self.forward = new Array[SkipNode<<K,V>>](level + 1);
+    }
+}
+
+class SkipList<<K,V>> where K implements Cmp<<K>> {
+    SkipNode<<K,V>> head;
+    Int level;
+    Int size;
+
+    function init () -> Null {
+        self.head  = new SkipNode<<K,V>>(null, null, 0);
+        self.level = -1;
+        self.size  = 0;
+    }
+
+    function randomLevel() -> Int {
+        Int level = 0;
+        while (random() < 0.5) {
+            level = level + 1;
+        }
+        return level;
+    }
+
+    function adjustHead(Int newLevel) -> Null {
+        SkipNode<<K,V>> temp = self.head;
+        self.head = new SkipNode<<K,V>>(null, null, newLevel);
+        for (Int i in range(0,self.level+1)) {
+            self.head.forward[i] = temp.forward[i];
+        }
+        self.level = newLevel;
+    }
+}
+
+// methods toArray, getSize, remove, and containsKey are not in the pseudocode
+instance SkipList of Map<<K,V>> {
+    
+    function get(K key) -> V {
+        SkipNode<<K,V>> x = self.head;
+        for (Int i in range (self.level, -1)) {
+            while (x.forward[i] != null and key > x.forward[i].key) {
+                x = x.forward[i];
+            }
+        }
+        x = x.forward[0];
+        if (x != null and key == x.key) {
+            return x.value;
+        } else {
+            return null;
+        }
+    }
+
+    function put(K key, V value) -> Null {
+        Int newLevel = self.randomLevel();
+        if (newLevel > self.level) {
+            self.adjustHead(newLevel);
+        }
+
+        Array[SkipNode<<K,V>>] update = new Array[SkipNode<<K,V>>](self.level + 1);
+        SkipNode<<K,V>> x = self.head;
+        for (Int i in range(self.level,-1)) {
+            while (x.forward[i] != null and key > x.forward[i].key) {
+                x = x.forward[i];
+            }
+            update[i] = x;
+        }
+        x = x.forward[0];
+        if (x != null and key == x.key) {
+            x.value = value;
+        } else {
+            SkipNode<<K,V>> y = new SkipNode<<K,V>>(key, value, newLevel);
+            for (Int i in range(0, newLevel+1)) {
+                y.forward[i] = update[i].forward[i];
+                update[i].forward[i] = y;
+            }
+            self.size = self.size + 1;
+        }
+    }
+
+    function remove(K key) -> Null {
+        Array[SkipNode<<K,V>>] update = new Array[SkipNode<<K,V>>](self.level + 1);
+        SkipNode<<K,V>> x = self.head;
+        for (Int i in range(self.level,-1)) {
+            while (x.forward[i] != null and key > x.forward[i].key) {
+                x = x.forward[i];
+            }
+            update[i] = x;
+        }
+        x = x.forward[0];
+        if (x != null and key == x.key) {
+            Int j = 0;
+            while (j <= self.level and update[j].forward[j].key == x.key) {
+                update[j].forward[j] = x.forward[j];
+                j = j+1;
+            }
+            self.size = self.size - 1;
+            while (self.level > 0 and self.head.forward[self.level] == null) {
+                self.level = self.level - 1;
+            }
+        }
+    }
+
+    function containsKey(K key) -> Bool {
+        SkipNode<<K,V>> x = self.head;
+        for (Int i in range(self.level, -1)) {
+            while (x.forward[i] != null and key > x.forward[i].key) {
+                x = x.forward[i];
+            }
+        }
+        x = x.forward[0];
+        if (x != null and key == x.key) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function toArray() -> Array[K] {
+        Array[K] elements = new Array[K](self.size);
+        SkipNode<<K,V>> node = self.head.forward[0];
+
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.key;
+            node = node.forward[0];
+        }        
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+    
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}

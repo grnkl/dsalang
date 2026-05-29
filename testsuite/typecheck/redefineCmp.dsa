@@ -1,0 +1,3 @@
+abstract Cmp<<T>> {
+    function lt(T) -> Bool;
+}

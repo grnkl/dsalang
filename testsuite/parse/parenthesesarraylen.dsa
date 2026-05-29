@@ -1,0 +1,10 @@
+function main() -> Int {
+
+    Array[Bool] a = new Array[Bool](3);
+
+    Int x = a.(length + 10);
+    Int y = a.(length * 3);
+    Int z = a.(5 + length);
+
+    return 0;
+}

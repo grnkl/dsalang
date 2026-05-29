@@ -1,0 +1,12 @@
+abstract A { }
+
+abstract B extends A { }
+
+
+function f(A a) -> Null {
+    B b = a;
+}
+
+function main () -> Int {
+    return 0;
+}

@@ -1,0 +1,3 @@
+class C<<A,D,B,D>> where A implements Eq<<A>> {
+    function init() -> Null {}
+}

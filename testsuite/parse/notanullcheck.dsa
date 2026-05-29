@@ -1,0 +1,14 @@
+class Null {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+    Null nl;
+
+    Int i;
+
+    if (i == nl) {
+        return 1;
+    }
+    return 2;
+}

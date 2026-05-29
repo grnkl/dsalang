@@ -1,0 +1,21 @@
+class C {
+    Int x;
+    Array[C] cs;
+    function init(Int x) -> Null {
+        self.x = x;
+        self.cs = null;
+    }
+}
+
+function main() -> Int {
+    C c = new C(7);
+    c.cs = new Array[C](13);
+    c.cs[5] = new C(21);
+
+    for (C x in c.cs) {
+        if (x != null) {
+            return x.x;
+        }
+    }
+    return 1;
+}

@@ -1,0 +1,10 @@
+
+class C<<T>> where T implements A<<D<<T>>>> {
+    function init() -> Null {}
+}
+
+class D<<U>> where U implements A<<C<<U>>>> {
+    function init() -> Null {}
+}
+
+abstract A<<V>> {}

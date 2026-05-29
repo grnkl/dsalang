@@ -1,0 +1,47 @@
+function quickSort<<A>>(Array[A] arr, Int left, Int right) -> Null
+where A implements Cmp<<A>> {
+    if (left >= right) {
+        return;
+    }
+    Int pivot = findPivot<<A>>(arr, left, right);
+    pivot = partition<<A>>(arr, left, right, pivot);
+    quickSort<<A>>(arr, left, pivot-1);
+    quickSort<<A>>(arr, pivot+1, right);
+}
+
+function findPivot<<A>>(Array[A] arr, Int left, Int right) -> Int {
+    return (left + right) / 2;
+}
+
+function partition<<A>>(Array[A] arr, Int left, Int right, Int pivot) -> Int
+where A implements Cmp<<A>> {
+    swap<<A>>(arr, left, pivot);
+    pivot = left;
+    left = left + 1;
+
+    Bool continue = true;
+    while (continue) {
+        while (left <= right and arr[left] < arr[pivot]) {
+            left = left + 1;
+        }
+        while (left <= right and arr[right] > arr[pivot]) {
+            right = right - 1;
+        }
+        if (left > right) {
+            continue = false;
+        } else {
+            swap<<A>>(arr, left, right);
+            left = left + 1;
+            right = right - 1;
+        }
+    }
+    swap<<A>>(arr, pivot, right);
+    return right;
+}
+
+// not defined in the pseudocode
+function swap<<A>>(Array[A] arr, Int i, Int j) -> Null {
+    A tmp  = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+}

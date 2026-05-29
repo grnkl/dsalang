@@ -1,0 +1,16 @@
+abstract A {
+    function f() -> Null;
+}
+
+abstract B {
+    function g() -> Null;
+}
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of A and B {
+    function f() -> Null {}
+    function g() -> Null {}
+}

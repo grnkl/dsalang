@@ -1,0 +1,8 @@
+function foo<<A,B,B,C,B>>() -> Null {}
+
+
+
+function main() -> Int {
+    foo<<Int, Bool, Bool, Char, Bool>>();
+    return 1;
+}

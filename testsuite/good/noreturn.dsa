@@ -1,0 +1,6 @@
+function main() -> Int {
+     Int i = foo(true); // i == null
+     return i ;
+}
+
+function foo(Bool b) -> Int { b = true; }

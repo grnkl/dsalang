@@ -1,0 +1,121 @@
+function traverseBFS<<V>>(Graph<<V>> graph, V v, Set<<V>> visited) -> Null {
+    Queue<<V>> agenda = new LinkedQueue<<V>>();
+    agenda.enqueue(v);
+    while (not agenda.isEmpty()) {
+        v = agenda.dequeue();
+        if (not visited.contains(v)) {
+            visited.add(v);
+            // preVisit(graph, v)
+            for (Edge<<V>> edge in graph.outgoingEdges(v).toArray()) {
+                agenda.enqueue(edge.end);
+            }
+        }
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Graph<<V>> {
+    function getSize() -> Int;
+    function vertices() -> Collection<<V>>;
+    function outgoingEdges(V) -> Collection<<Edge<<V>>>>;
+}
+
+class Edge<<V>> {
+    V start;
+    V end;
+    Float weight;
+
+    function init(V start, V end) -> Null {
+        self.start = start;
+        self.end = end;
+        self.weight = 1.0;
+    }
+}
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+abstract Set<<T>> extends Collection<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}
+
+abstract Queue<<T>> extends Collection<<T>> {
+    function enqueue(T) -> Null;
+    function dequeue()  -> T;
+    function peek()     -> T;
+}
+
+class LinkedQueue<<T>> {
+    Node<<T>> front;
+    Node<<T>> rear;
+    Int size;
+
+    function init() -> Null {
+        self.front = null;
+        self.rear = null;
+        self.size = 0;
+    }
+}
+
+// methods toArray, getSize, and peek are not in the pseudocode
+instance LinkedQueue of Queue<<T>> {
+    
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        Node<<T>> node = self.front;
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function enqueue(T elem) -> Null {
+        Node<<T>> newRear = new Node<<T>>(elem, null);
+        if (self.size == 0) {
+            self.front = newRear;
+        } else {
+            self.rear.next = newRear;
+        }
+        self.rear = newRear;
+        self.size = self.size + 1;
+    }
+    
+    function dequeue() -> T {
+        Node<<T>> removed = self.front;
+        self.front = removed.next;
+        self.size = self.size-1;
+        if (self.size == 0) {
+            self.rear = null;
+        }
+        return removed.elem;
+    }
+    
+    function peek() -> T {
+        return self.front.elem;
+    }
+}
+
+class Node<<T>> {
+    T elem;
+    Node<<T>> next;
+
+    function init(T elem, Node<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}

@@ -1,0 +1,9 @@
+function main() -> Int {
+  // only the first detected error is reported
+  -foo(); // negation expression used as a statement; numerical negation applied to a boolean
+  Int x = "10"; // type mismatch
+  return 1;
+}
+
+function foo() -> Bool {
+}

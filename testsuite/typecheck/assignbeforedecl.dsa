@@ -1,0 +1,5 @@
+function main() -> Int {
+    c = 'k';
+    Int c;
+    return 1;
+}

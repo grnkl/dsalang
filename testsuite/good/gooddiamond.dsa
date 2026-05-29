@@ -1,0 +1,17 @@
+abstract A {}
+
+abstract B extends A {}
+
+abstract C extends A {}
+
+class D {
+    function init() -> Null {}
+}
+
+instance D of B {}
+
+instance D of C {}
+
+function main() -> Int {
+    return 0;
+}

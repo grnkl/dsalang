@@ -1,0 +1,5 @@
+abstract Abs <<A, B>>  {}
+
+class C<<T>> where T implements Abs<<T, Unbound>> {
+    function init () -> Null {}
+}

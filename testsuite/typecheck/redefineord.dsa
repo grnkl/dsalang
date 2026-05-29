@@ -1,0 +1,7 @@
+function ord(Char c) -> Int {
+    return 0;
+}
+
+function main() -> Int {
+    return 1;
+}

@@ -1,0 +1,17 @@
+abstract A {}
+
+class C {
+    Int x;
+    function init(Int x) -> Null { self.x = x; }
+    function getX() -> Int { return self.x; }
+}
+
+instance C of A {}
+
+function main() -> Int {
+    A a = new C(1);
+    
+    Int x = a.getX();
+    
+    return x;
+}

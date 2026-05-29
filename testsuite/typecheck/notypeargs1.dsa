@@ -1,0 +1,5 @@
+function  foo<<T>>(T e) -> Null {}
+
+function main() -> Null {
+    foo(null);
+}

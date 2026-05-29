@@ -1,0 +1,4 @@
+function main() -> Int {
+    Bool x = (new Array[Int](20))[0];
+    return 0;
+}

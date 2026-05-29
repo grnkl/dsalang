@@ -1,0 +1,116 @@
+function heapsort<<T>>(Array[T] arr) -> Null where T implements Cmp<<T>> {
+    MaxHeap<<T>> heap = new MaxHeap<<T>>();
+    heap.buildHeap(arr);
+
+    Int n = heap.size;
+    for (Int size in range(n-1,-1)) {
+        heap.swap(0, size);
+        heap.size = size;
+        heap.siftDown(0);
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+// not in the pseudocode
+class MaxHeap<<T>> where T implements Cmp<<T>> {
+    Array[T] heap;
+    Int size;
+
+    function init() -> Null {
+        self.heap = new Array[T](10);
+        self.size = 0;
+    }
+
+    function isLeaf(Int pos) -> Bool {
+        return pos >= self.size / 2;
+    }
+
+    function getLeftChild(Int pos) -> Int {
+        return 2 * pos + 1;
+    }
+
+    function getRightChild(Int pos) -> Int {
+        return 2 * pos + 2;
+    }
+
+    function getParent(Int pos) -> Int {
+        return (pos - 1) / 2;
+    }
+
+    function swap(Int i, Int j) -> Null {
+        T tmp = self.heap[i];
+        self.heap[i] = self.heap[j];
+        self.heap[j] = tmp;
+    }
+
+    function resizeHeap(Int newCapacity) -> Null {
+        Array[T] oldheap = self.heap;
+        self.heap = new Array[T](newCapacity);
+        for (Int i in range(0, self.size)) {
+            self.heap[i] = oldheap[i];
+        }
+    }
+
+    function siftUp(Int pos) -> Null {
+        while (pos > 0) {
+            Int parent = self.getParent(pos);
+            if (self.heap[pos] <= self.heap[parent]) {
+                return;
+            }
+            self.swap(pos, parent);
+            pos = parent;
+        }
+    }
+
+    function siftDown(Int pos) -> Null {
+        while (not self.isLeaf(pos)) {
+            Int child = self.getLeftChild(pos);
+            Int right = self.getRightChild(pos);
+            if (right < self.size and self.heap[right] > self.heap[child]) {
+                child = right;
+            }
+            if (self.heap[child] <= self.heap[pos]) {
+                return;
+            }
+            self.swap(pos, child);
+            pos = child;
+        }
+    }
+
+    function buildHeap(Array[T] array) -> Null {
+        self.heap = array;
+        self.size = self.heap.length;
+        Int mid = self.getParent(self.size-1);
+        for (Int i in range(mid,-1)) {
+            self.siftDown(i);
+        }
+    }
+
+    function add(T elem) -> Null {
+        if (self.size >= self.heap.length) {
+            self.resizeHeap(self.heap.length * 2);
+        }
+        self.heap[self.size] = elem;
+        self.siftUp(self.size);
+        self.size = self.size + 1;
+    }
+
+    // would be called removeMin if MaxHeap were an instance of PriorityQueue
+    function removeMax() -> T {
+        T removed = self.heap[0];
+        self.swap(0,self.size-1);
+        self.size = self.size-1;
+        if (self.size > 0) {
+            self.siftDown(0);
+        }
+        return removed;
+    }
+
+    // would be called getMin if MaxHeap were an instance of PriorityQueue
+    function getMax() -> T {
+        if (self.size > 0) {
+            return self.heap[0];
+        }
+    }
+}

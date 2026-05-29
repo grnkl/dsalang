@@ -1,0 +1,8 @@
+function main() -> Int {
+    Int a = 1;
+    return f();
+}
+
+function f() -> Int {
+    return a;
+}

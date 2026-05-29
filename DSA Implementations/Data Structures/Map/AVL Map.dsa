@@ -1,0 +1,260 @@
+abstract Map<<K,V>> extends Collection<<K>> {
+    function put(K,V)       -> Null;
+    function get(K)         -> V;
+    function remove(K)      -> Null;
+    function containsKey(K) -> Bool;
+}
+
+class AVLNode<<K,V>> {
+    K key;
+    V value;
+    AVLNode<<K,V>> right;
+    AVLNode<<K,V>> left;
+    Int height;
+
+    function init(K k, V v, AVLNode<<K,V>> r, AVLNode<<K,V>> l) -> Null {
+        self.key    = k;
+        self.value  = v;
+        self.right  = r;
+        self.left   = l;
+        self.height = 1;
+    }
+}
+
+class AVLMap<<K,V>> where K implements Cmp<<K>> {
+    AVLNode<<K,V>> root;
+    Int size;
+
+    function init() -> Null {
+        self.root = null;
+        self.size = 0;
+    }
+
+    function getHelper(AVLNode<<K,V>> node, K key) -> V {
+        if (node == null) {
+            return null;
+        } else {
+            if (key < node.key) {
+                return self.getHelper(node.left, key);
+            } else {
+                if (key > node.key) {
+                    return self.getHelper(node.right, key);
+                } else { // key == node.key
+                    return node.value;
+                }
+            }
+        }
+    }
+
+    function putHelper(AVLNode<<K,V>> node, K key, V value) -> AVLNode<<K,V>> {
+        if (node == null) {
+            self.size = self.size + 1;
+            return new AVLNode<<K,V>>(key, value, null, null);
+        } else {
+            if (key < node.key) {
+                node.left = self.putHelper(node.left, key, value);
+                self.updateHeight(node);
+            } else {
+                if (key > node.key) {
+                    node.right = self.putHelper(node.right, key, value);
+                    self.updateHeight(node);
+                } else {
+                    node.value = value;
+                }
+            }
+        }
+        return self.rebalance(node);
+    }
+
+    function largestNode(AVLNode<<K,V>> node) -> AVLNode<<K,V>> {
+        while (node.right != null) {
+            node = node.right;
+        }
+        return node;
+    }
+
+    function removeHelper(AVLNode<<K,V>> node, K key) -> AVLNode<<K,V>> {
+        if (node == null) {
+            return null;
+        } else {
+            if (key < node.key) {
+                node.left = self.removeHelper(node.left, key);
+                self.updateHeight(node);
+                return self.rebalance(node);
+            } else {
+                if (key > node.key) {
+                    node.right = self.removeHelper(node.right, key);
+                    self.updateHeight(node);
+                    return self.rebalance(node);
+                } else {
+                    // key == node.key
+                    if (node.left == null) {
+                        self.size = self.size - 1;
+                        return node.right;
+                    } else {
+                        if (node.right == null) {
+                            self.size = self.size - 1;
+                            return node.left;
+                        } else {
+                            AVLNode<<K,V>> predecessor = self.largestNode(node.left);
+                            node.key = predecessor.key;
+                            node.value = predecessor.value;
+                            node.left = self.removeHelper(node.left, predecessor.key);
+                            self.updateHeight(node);
+                            return self.rebalance(node);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    function getHeight(AVLNode<<K,V>> node) -> Int {
+        if (node == null) {
+            return 0;
+        } else {
+            return node.height;
+        }
+    }
+
+    function updateHeight(AVLNode<<K,V>> node) -> Null {
+        node.height = 1 + max(self.getHeight(node.left), self.getHeight(node.right));
+    }
+
+    function heightDiff(AVLNode<<K,V>> node) -> Int {
+        return self.getHeight(node.left) - self.getHeight(node.right);
+    }
+
+    function rebalance(AVLNode<<K,V>> node) -> AVLNode<<K,V>> {
+        if (node == null) {
+            return null;
+        }
+
+        Int diff = self.heightDiff(node);
+
+        if (diff > 1) { // Left-leaning
+
+            Int leftDiff = self.heightDiff(node.left);
+
+            if (leftDiff == -1) { // Left-right: convert to left-left
+                node.left = self.rotateLeft(node.left);
+                self.updateHeight(node);
+            }
+            return self.rotateRight(node);
+        }
+        else {
+            if (diff < -1) { // Right-leaning
+
+                Int rightDiff = self.heightDiff(node.right);
+
+                if (rightDiff == 1) { // Right-left: convert to right-right
+                    node.right = self.rotateRight(node.right);
+                    self.updateHeight(node);
+                }
+                return self.rotateLeft(node);
+            }
+            else {
+                return node;
+            }
+        }
+    }
+
+    function rotateLeft(AVLNode<<K,V>> x) -> AVLNode<<K,V>> {
+        AVLNode<<K,V>> y = x.right;
+        AVLNode<<K,V>> b = y.left;
+        x.right = b;
+        y.left = x;
+        return y;
+    }
+
+    function rotateRight(AVLNode<<K,V>> x) -> AVLNode<<K,V>> {
+        AVLNode<<K,V>> y = x.left;
+        AVLNode<<K,V>> b = y.right;
+        x.left = b;
+        y.right = x;
+        return y;
+    }
+}
+
+// methods toArray, getSize, and containsKey are not in the pseudocode
+instance AVLMap of Map<<K,V>> {
+    
+    function get(K key) -> V {
+        return self.getHelper(self.root, key);
+    }
+
+    function put(K key, V value) -> Null {
+        self.root = self.putHelper(self.root, key, value);
+    }
+
+    function remove(K key) -> Null {
+        self.root = self.removeHelper(self.root, key);
+    }
+
+    function containsKey(K key) -> Bool {
+        AVLNode<<K,V>> node = self.root;
+        while (node != null) {
+            if (key == node.key) {
+                return true;
+            } else {
+                if (key < node.key) {
+                    node = node.left;
+                } else { // key > node.key
+                    node = node.right;
+                }
+            }
+        }
+        return false;
+    }
+    
+    function toArray() -> Array[K] {
+        Array[K] elements = new Array[K](self.size);
+        inOrderAVLhelper<<K,V>>(self.root, elements, 0);
+        return elements;
+    }
+    
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+// not in the pseudocode
+function max(Int a, Int b) -> Int {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+// not in the pseudocode
+// could have been a method AVLMap or AVLNode instead
+function inOrderAVLhelper<<K,V>>(AVLNode<<K,V>> node, Array[K] arr, Int i) -> Int {
+    if (node == null) {
+        return i;
+    }
+
+    // left subtree
+    i = inOrderAVLhelper<<K,V>>(node.left, arr, i);
+
+    arr[i] = node.key;
+    i = i + 1;
+
+    // right subtree
+    i = inOrderAVLhelper<<K,V>>(node.right, arr, i);
+    
+    return i;
+}

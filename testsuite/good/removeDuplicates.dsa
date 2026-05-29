@@ -1,0 +1,232 @@
+function main() -> Array[Int] {
+
+    Set<<Int>> set = new SeparateChainingHashSet<<Int>>();
+
+    Array[Int] dups = new Array[Int](21);
+    for (Int i in range(0,21)) {
+        dups[i] = i;
+    }
+    dups[19] = 2;
+    dups[20] = 2;
+    
+    for (Int n in dups) {
+        set.add(n);
+    }
+
+    if (set.getSize() != 19) {
+        return null;
+    }
+
+    Array[Int] noDups = set.toArray();
+    insertionSort<<Int>>(noDups);
+
+    return noDups;
+}
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+abstract Set<<T>> extends Collection<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}
+
+class SeparateChainingHashSet<<T>> where T implements Eq<<T>>, Hashable<<T>> {
+    Array[Set<<T>>] table;
+    Int size;
+
+    Int   minCapacity;
+    Float minLoadFactor;
+    Float maxLoadFactor;
+    Float multiplier;
+
+    function init() -> Null {
+        self.minCapacity = 8;
+        self.minLoadFactor = 0.5;
+        self.maxLoadFactor = 2.0;
+        self.multiplier = 1.5;
+        self.initialize(self.minCapacity);
+    }
+
+    function initialize(Int capacity) -> Null {
+        self.size = 0;
+        self.table = new Array[Set<<T>>](capacity);
+        for (Int i in range(0,capacity)) {
+            self.table[i] = new LinkedSet<<T>>();
+        }
+    }
+
+    function hashIndex(T elem) -> Int {
+        Int hash = elem.hashCode();
+        hash = hash & 2147483647; // 0x7fffffff
+        return hash % self.table.length;
+    }
+
+    function resizeTable(Int newCapacity) -> Null {
+        if (newCapacity >= self.minCapacity) {
+            Array[Set<<T>>] oldTable = self.table;
+            self.initialize(newCapacity);
+            for (Set<<T>> bin in oldTable) {
+                for (T elem in bin.toArray()) {
+                    self.add(elem);
+                }
+            }
+        }
+    }
+
+    function loadFactor() -> Float {
+        return (1.0 * self.size) / self.table.length;
+    }
+}
+
+instance SeparateChainingHashSet of Set<<T>> {
+
+    function add(T elem) -> Null {
+        Set<<T>> bin = self.table[self.hashIndex(elem)];
+        Int oldBinSize = bin.getSize();
+        bin.add(elem);
+        if (bin.getSize() > oldBinSize) {
+            self.size = self.size + 1;
+            if (self.loadFactor() > self.maxLoadFactor) {
+                self.resizeTable(floor(self.table.length * self.multiplier));
+            }
+        }
+    }
+
+    function remove(T elem) -> Null {
+        Set<<T>> bin = self.table[self.hashIndex(elem)];
+        Int oldBinSize = bin.getSize();
+        bin.remove(elem);
+        if (bin.getSize() < oldBinSize) {
+            self.size = self.size - 1;
+            if (self.loadFactor() < self.minLoadFactor) {
+                self.resizeTable(floor(self.table.length / self.multiplier));
+            }
+        }
+    }
+
+    function contains(T elem) -> Bool {
+        Set<<T>> bin = self.table[self.hashIndex(elem)];
+        return bin.contains(elem);
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] arr = new Array[T](self.size);
+        Int i = 0;
+        for (Set<<T>> bin in self.table) {
+            for (T elem in bin.toArray()) {
+                arr[i] = elem;
+                i = i + 1;
+            }
+        }
+        return arr;
+    }
+    
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+}
+
+class SetNode<<T>> {
+    T elem;
+    SetNode<<T>> next;
+
+    function init(T elem, SetNode<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}
+
+class LinkedSet<<T>> where T implements Eq<<T>> {
+    SetNode<<T>> head;
+    Int size;
+
+    function init() -> Null {
+        self.head = null;
+        self.size = 0;
+    }
+}
+
+instance LinkedSet of Set<<T>> {
+
+    function add(T elem) -> Null {
+        if (not self.contains(elem)) {
+            SetNode<<T>> newHead = new SetNode<<T>>(elem, self.head);
+            self.head = newHead;
+            self.size = self.size + 1;
+        }
+    }
+
+    function remove(T elem) -> Null {
+        SetNode<<T>> prev = null;
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                if (prev == null) {
+                    self.head = node.next;
+                } else {
+                    prev.next = node.next;
+                }
+                node.next = null;
+                self.size = self.size-1;
+                return;
+            }
+            prev = node;
+            node = node.next;
+        }
+    }
+
+    function contains(T elem) -> Bool {
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                return true;
+            }
+            node = node.next;
+        }
+        return false;
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        SetNode<<T>> node = self.head;
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+}
+
+function insertionSort<<A>>(Array[A] arr) -> Null where A implements Cmp<<A>> {
+    Int n = arr.length;
+    for (Int i in range(1,n)) {
+        Int j = i;
+        while (j > 0 and arr[j] < arr[j-1]) {
+            swap<<A>>(arr, j, j-1);
+            j = j - 1;
+        }
+    }
+}
+
+function swap<<A>>(Array[A] arr, Int i, Int j) -> Null {
+    A tmp  = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+}

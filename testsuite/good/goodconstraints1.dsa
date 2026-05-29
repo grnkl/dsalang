@@ -1,0 +1,9 @@
+abstract Abs <<A1>>  {}
+
+class C<<A2,B2>> where A2 implements Abs<<B2>> {
+    function init () -> Null {}
+}
+
+function main () -> Int {
+    return 0;
+}

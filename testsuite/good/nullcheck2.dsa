@@ -1,0 +1,5 @@
+function main() -> Int {
+    Char x;
+    if (x != (null)) { return 1; }
+    return 0;
+}

@@ -1,0 +1,5 @@
+function f<<A>>() -> Null where A implements Cmp<<A>> {}
+
+function main() -> Int {
+    f<<Bool>>();
+}

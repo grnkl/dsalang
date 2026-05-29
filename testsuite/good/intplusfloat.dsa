@@ -1,0 +1,5 @@
+function main() -> Float {
+      Float x = 2.0;
+      Int y = 1;
+      return y + x ;
+}

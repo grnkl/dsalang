@@ -1,0 +1,10 @@
+function main() -> Bool {
+    Bool b = false;
+    if (random() < 0.5) {
+        b = true;
+    }
+    
+    Bool always_true = b == not not b;
+    
+    return always_true;
+}

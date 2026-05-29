@@ -1,0 +1,4 @@
+abstract Collection <<T>> {
+    Int size;
+    function isEmpty() -> Bool;
+}

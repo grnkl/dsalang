@@ -1,0 +1,6 @@
+function main() -> Int {
+  Array[Int] a;
+  a = new Array[Int](3);
+  a[1] = "number";
+  return 0;
+}

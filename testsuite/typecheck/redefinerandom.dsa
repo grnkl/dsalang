@@ -1,0 +1,12 @@
+function random<<T>>(T n) -> Int {
+    if (n == null) {
+        return ord('n') + ord('u') + ord('l') + ord('l');
+    } else {
+        return ord('n') + ord('o') + ord('t') + ord(' ') +
+                ord('n') + ord('u') + ord('l') + ord('l');
+    }
+}
+
+function main() -> Int {
+    return 1;
+}

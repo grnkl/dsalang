@@ -1,0 +1,8 @@
+function foo<<T>>(T e) -> Null where T implements Eq<<T>> {
+    if (e.eq(e)) { return; }
+}
+
+function main() -> Int {
+    foo<<Int>>(1);
+    return 0;
+}

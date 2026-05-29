@@ -1,0 +1,107 @@
+abstract List<<T>> extends Collection<<T>> {
+    function add(Int, T) -> Null;
+    function get(Int) -> T;
+    function set(Int, T) -> Null;
+    function remove(Int) -> T;
+}
+
+class LinkedList<<T>> {
+    Node<<T>> head;
+    Int size;
+
+    function init() -> Null{
+        self.head = null;
+        self.size = 0;
+    }
+}
+
+// methods toArray, getSize, get, and set are not in the pseudocode
+instance LinkedList of List<<T>> {
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        Node<<T>> node = self.head;
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function add(Int i, T x) -> Null {
+        // assume 0 <= i <= self.size
+        if (i == 0) {
+            self.head = new Node<<T>>(x, self.head);
+        } else {
+            Node<<T>> prev = self.head;
+            for (Int j_ in range(0,i-1)) {
+                prev = prev.next;
+            }
+            prev.next = new Node<<T>>(x, prev.next);
+        }
+        self.size = self.size + 1;
+    }
+
+    function get(Int i) -> T {
+        // assume 0 <= i < self.size
+        Node<<T>> node = self.head;
+        for (Int j_ in range(0,i-1)) {
+            node = node.next;
+        }
+        return node.elem;
+    }
+
+    function set(Int i, T x) -> Null {
+        // assume 0 <= i < self.size
+        Node<<T>> node = self.head;
+        for (Int j_ in range(0,i-1)) {
+            node = node.next;
+        }
+        node.elem = x;
+    }
+    
+    function remove(Int i) -> T {
+        // assume 0 <= i < self.size
+        Node<<T>> removed;
+        if (i == 0) {
+            removed = self.head;
+            self.head = removed.next;
+        } else {
+            Node<<T>> prev = self.head;
+            for (Int j_ in range(0,i-1)) {
+                prev = prev.next;
+            }
+            removed = prev.next;
+            prev.next = removed.next;
+        }
+        removed.next = null;
+        self.size = self.size - 1;
+        return removed.elem;
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+class Node<<T>> {
+    T elem;
+    Node<<T>> next;
+
+    function init(T elem, Node<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}

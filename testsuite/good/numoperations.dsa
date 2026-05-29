@@ -1,0 +1,14 @@
+function main() -> Array[Int] {
+    Array[Int] results = new Array[Int](5);
+
+    Int x = 30;
+    Int y = -35;
+
+    results[0] = x + y;
+    results[1] = x - y;
+    results[2] = x * y;
+    results[3] = 33 / 2;
+    results[4] = x % 3;
+
+    return results;
+}

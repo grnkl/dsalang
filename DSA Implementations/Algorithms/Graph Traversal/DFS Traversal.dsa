@@ -1,0 +1,42 @@
+function traverseDFS<<V>>(Graph<<V>> graph, V v, Set<<V>> visited) -> Null {
+    if (not visited.contains(v)) {
+        visited.add(v);
+        // preVisit(graph, v)
+        for (Edge<<V>> edge in graph.outgoingEdges(v).toArray()) {
+            traverseDFS<<V>>(graph, edge.end, visited);
+        }
+        // postVisit(graph, v)
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Graph<<V>> {
+    function getSize() -> Int;
+    function vertices() -> Collection<<V>>;
+    function outgoingEdges(V) -> Collection<<Edge<<V>>>>;
+}
+
+class Edge<<V>> {
+    V start;
+    V end;
+    Float weight;
+
+    function init(V start, V end) -> Null {
+        self.start = start;
+        self.end = end;
+        self.weight = 1.0;
+    }
+}
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+abstract Set<<T>> extends Collection<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}

@@ -1,0 +1,6 @@
+abstract A { }
+
+function main () -> Int {
+    A a = new A();
+    return 0;
+}

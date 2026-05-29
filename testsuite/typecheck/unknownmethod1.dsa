@@ -1,0 +1,10 @@
+class C {
+    function init() -> Null {}
+}
+
+
+function main() -> Int {
+    C c = new C();
+
+    return c.getX();
+}

@@ -1,0 +1,197 @@
+function topsortDFS<<V>>(Graph<<V>> graph) -> Stack<<V>> where V implements Eq<<V>> {
+    Set<<V>> visited = new LinkedSet<<V>>();
+    Stack<<V>> sortedVertices = new LinkedStack<<V>>();
+    for (V v in graph.vertices().toArray()) {
+        if (not visited.contains(v)) {
+            topsortHelperDFS<<V>> (graph, v, sortedVertices, visited);
+        }
+    }
+    return sortedVertices;
+}
+
+function topsortHelperDFS<<V>>(Graph<<V>> graph, V v, Stack<<V>> sortedVertices, Set<<V>> visited) -> Null {
+    if (not visited.contains(v)) {
+        visited.add(v);
+        for (Edge<<V>> e in graph.outgoingEdges(v).toArray()) {
+            topsortHelperDFS<<V>>(graph, e.end, sortedVertices, visited);
+        }
+        sortedVertices.push(v);
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}
+
+abstract Graph<<V>> {
+    function getSize() -> Int;
+    function vertices() -> Collection<<V>>;
+    function outgoingEdges(V) -> Collection<<Edge<<V>>>>;
+}
+
+class Edge<<V>> {
+    V start;
+    V end;
+    Float weight;
+
+    function init(V start, V end) -> Null {
+        self.start = start;
+        self.end = end;
+        self.weight = 1.0;
+    }
+}
+
+abstract Set<<T>> extends Collection<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}
+
+class SetNode<<T>> {
+    T elem;
+    SetNode<<T>> next;
+
+    function init(T elem, SetNode<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}
+
+class LinkedSet<<T>> where T implements Eq<<T>> {
+    SetNode<<T>> head;
+    Int size;
+
+    function init() -> Null {
+        self.head = null;
+        self.size = 0;
+    }
+}
+
+// methods toArray and getSize are not in the pseudocode
+instance LinkedSet of Set<<T>> {
+
+    function add(T elem) -> Null {
+        if (not self.contains(elem)) {
+            SetNode<<T>> newHead = new SetNode<<T>>(elem, self.head);
+            self.head = newHead;
+            self.size = self.size + 1;
+        }
+    }
+
+    function remove(T elem) -> Null {
+        SetNode<<T>> prev = null;
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                if (prev == null) {
+                    self.head = node.next;
+                } else {
+                    prev.next = node.next;
+                }
+                node.next = null;
+                self.size = self.size-1;
+                return;
+            }
+            prev = node;
+            node = node.next;
+        }
+    }
+
+    function contains(T elem) -> Bool {
+        SetNode<<T>> node = self.head;
+        while (node != null) {
+            if (elem == node.elem) {
+                return true;
+            }
+            node = node.next;
+        }
+        return false;
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        SetNode<<T>> node = self.head;
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+}
+
+abstract Stack <<T>> extends Collection<<T>> {
+    function push(T) -> Null;
+    function pop()   -> T;
+    function peek()  -> T;
+}
+
+class Node<<T>> {
+    T elem;
+    Node<<T>> next;
+
+    function init(T elem, Node<<T>> next) -> Null {
+        self.elem = elem;
+        self.next = next;
+    }
+}
+
+class LinkedStack<<T>> {
+    Node<<T>> top;
+    Int size;
+
+    function init() -> Null {
+        self.top = null;
+        self.size = 0;
+    }
+}
+
+// methods toArray, getSize, and peek are not in the pseudocode
+instance LinkedStack of Stack<<T>> {
+
+    function push(T elem) -> Null {
+        self.top = new Node<<T>>(elem, self.top);
+        self.size = self.size + 1;
+    }
+
+    function pop() -> T {
+        Node<<T>> removed = self.top;
+        self.top = removed.next;
+        removed.next = null;
+        self.size = self.size-1;
+        return removed.elem;
+    }
+
+    function peek() -> T {
+        return self.top.elem;
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+        Node<<T>> node = self.top;
+        for (Int i in range(0, self.size)) {
+            elements[i] = node.elem;
+            node = node.next;
+        }
+        return elements;
+    }
+
+    function getSize() -> Int {
+        return self.size;
+    }
+
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+}

@@ -1,0 +1,8 @@
+class C {
+    Int x;
+    function init(Int a) -> Null { x = a; }
+}
+
+function main() -> Int {
+    return 1;
+}

@@ -1,0 +1,19 @@
+abstract A {
+    function foo() -> Null;
+}
+
+abstract B extends A {}
+
+abstract C extends A {}
+
+class D {
+    function init() -> Null {}
+}
+
+instance D of B {
+    function foo() -> Null {}
+}
+
+instance D of C {
+    function foo() -> Null {}
+}

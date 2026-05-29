@@ -1,0 +1,12 @@
+class C<<T>> where T implements Eq<<T>> {
+    function init() -> Null {}
+}
+
+
+class D<<V>> {
+    C<<V>> obj;
+    
+    function init() -> Null {
+        self.obj = null;
+    }
+}

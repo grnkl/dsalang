@@ -1,0 +1,11 @@
+function foo(Int n) -> Int {
+  if (n <= 100) {
+    return foo(foo(n + 11));
+  } else {
+    return n - 10;
+  }
+}
+
+function main() -> Int {
+  return foo(1);
+}

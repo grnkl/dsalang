@@ -1,0 +1,11 @@
+function main() -> Array[Bool] {
+    Array[Bool] results = new Array[Bool](2);
+
+    Float x = -10;
+    Float y = 2.5;
+
+    results[0] = x + y >  x - y;
+    results[1] = x / y <= x * y;
+
+    return results;
+}

@@ -1,0 +1,7 @@
+function returnInt() -> Int {
+   return 1;
+}
+function main() -> Int {
+   Float x = returnInt();
+   return 0;
+}

@@ -1,0 +1,6 @@
+function main() -> Int {
+    p();
+    return 2;
+}
+
+function p() -> Null {}

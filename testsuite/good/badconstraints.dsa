@@ -1,0 +1,22 @@
+abstract A1 {
+    function foo() -> Null;
+}
+
+abstract A2 {
+    function foo() -> Null;
+}
+
+/*
+There is no valid instantiation of this function
+because no type can implement both A1 and A2.
+But we chose not to reject such constraints, as
+other checks ensure that instantiations in such
+cases are not possible.
+*/
+function bar<<T>>() -> Int where T implements A1, A2 {
+    return 1;
+}
+
+function main() -> Int {
+    return 0;
+}

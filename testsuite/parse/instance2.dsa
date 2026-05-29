@@ -1,0 +1,11 @@
+abstract A {
+    function f() -> Null;
+}
+
+class C {
+    function init() -> Null {}
+}
+
+instance C of A {
+    function f() -> Null;
+}

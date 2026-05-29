@@ -1,0 +1,14 @@
+class C<<T>> where T implements Cmp<<T>> {
+    function init() -> Null {}
+}
+
+class D {
+    function init() -> Null {}
+}
+
+function main() -> Int {
+
+    C<<D>> x;
+
+    return 1;
+}

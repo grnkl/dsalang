@@ -1,0 +1,6 @@
+function main() -> Int {
+    String s;
+    s.length = 3;
+
+    return 1;
+}

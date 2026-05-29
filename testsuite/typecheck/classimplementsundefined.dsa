@@ -1,0 +1,5 @@
+class C { function init() -> Null {} }
+
+instance C of NoAbs {}
+
+function main() -> Int { return 0; }

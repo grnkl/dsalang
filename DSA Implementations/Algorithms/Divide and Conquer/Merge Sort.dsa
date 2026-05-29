@@ -1,0 +1,41 @@
+function mergeSort<<A>>(Array[A] arr, Int left, Int right) -> Null
+where A implements Cmp<<A>> {
+    if (left >= right) {
+        return;
+    } else {
+        Int mid = (left + right) / 2;
+        mergeSort<<A>>(arr, left, mid); // mid-1 in the pseudocode
+        mergeSort<<A>>(arr, mid+1, right); // mid in the pseudocode
+        merge<<A>>(arr, left, mid, right);
+    }
+}
+
+function merge<<A>>(Array[A] arr, Int left, Int mid, Int right) -> Null
+where A implements Cmp<<A>> {
+    Array[A] temp = new Array[A](arr.length);
+    Int i1 = left;
+    Int i2 = mid+1; // i2 = mid in the pseudocode
+    for (Int i in range(left,right+1)) {
+        if (i2 > right) {
+            temp[i] = arr[i1];
+            i1 = i1 + 1;
+        } else {
+            if (i1 > mid) {
+                temp[i] = arr[i2];
+                i2 = i2 + 1;
+            } else {
+                if (arr[i1] <= arr[i2]) {
+                    temp[i] = arr[i1];
+                    i1 = i1 + 1;
+                } else {
+                    temp[i] = arr[i2];
+                    i2 = i2 + 1;
+                }
+            }
+        }
+    }
+
+    for (Int i in range(left,right+1)) {
+        arr[i] = temp[i];
+    }
+}

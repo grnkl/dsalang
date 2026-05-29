@@ -1,0 +1,11 @@
+abstract Abs1<<T>> {
+
+}
+
+abstract Abs2<<V>> extends Abs1<<V,V>> {
+
+}
+
+function main() -> Int {
+    return 1;
+}

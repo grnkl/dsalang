@@ -1,0 +1,125 @@
+abstract Set<<T>> extends Collection<<T>> {
+    function add(T) -> Null;
+    function remove(T) -> Null;
+    function contains(T) -> Bool;
+}
+
+class OpenAddressingHashSet<<T>> where T implements Eq<<T>>, Hashable<<T>> {
+    Array[T] table;
+    Array[Bool] deleted;
+    Int size;
+
+    Int minCapacity;
+    Float minLoadFactor;
+    Float maxLoadFactor;
+    Float multiplier;
+
+
+    function init() -> Null {
+        self.minCapacity = 8;
+        self.minLoadFactor = 0.3;
+        self.maxLoadFactor = 0.7;
+        self.multiplier = 1.5;
+        self.table   = new Array[T](self.minCapacity);
+        self.deleted = new Array[Bool](self.minCapacity);
+        self.size = 0;
+    }
+
+    function hashAndProbe(T elem) -> Int {
+        Int home = self.hashIndex(elem);
+        for (Int offset in range(0, self.table.length)) {
+            Int i = (home + offset) % self.table.length;
+            if (self.table[i] == elem or self.table[i] == null and not self.deleted[i]) {
+                return i;
+            }
+        }
+        return null; // hash table full
+    }
+
+    function hashIndex(T elem) -> Int {
+        Int hash = elem.hashCode();
+        hash = hash & 2147483647; // 0x7fffffff
+        return hash % self.table.length;
+    }
+
+    function resizeTable(Int newCapacity) -> Null {
+        Array[T] oldTable = self.table;
+        Array[Bool] oldDeleted = self.deleted;
+        self.table = new Array[T](newCapacity);
+        self.deleted = new Array[Bool](newCapacity);
+        self.size = 0;
+        for (Int i in range(0, oldTable.length)) {
+            if (oldTable[i] != null and not oldDeleted[i]) {
+                self.add(oldTable[i]);
+            }
+        }
+    }
+
+    function loadFactor() -> Float {
+        return (1.0 * self.size) / self.table.length;
+    }
+
+}
+
+// methods toArray, getSize, and remove are not in the pseudocode
+instance OpenAddressingHashSet of Set<<T>> {
+    
+    function add(T elem) -> Null {
+        Int i = self.hashAndProbe(elem);
+        if (self.table[i] == null) {
+            self.table[i] = elem;
+            self.deleted[i] = false;
+            self.size = self.size + 1;
+            if (self.loadFactor() > self.maxLoadFactor) {
+                self.resizeTable(floor(self.table.length * self.multiplier));
+            }
+        }
+    }
+
+    function remove(T elem) -> Null {
+        Int i = self.hashAndProbe(elem);
+        if (self.table[i] == elem) {
+            self.table[i] = null;
+            self.deleted[i] = true;
+            self.size = self.size - 1;
+            if (self.loadFactor() < self.minLoadFactor and
+                self.table.length / self.multiplier < self.minCapacity) {
+                self.resizeTable(floor(self.table.length / self.multiplier));
+            }
+        }
+    }
+
+    function contains(T elem) -> Bool {
+        Int i = self.hashAndProbe(elem);
+        return self.table[i] == elem;
+    }
+
+    function toArray() -> Array[T] {
+        Array[T] elements = new Array[T](self.size);
+
+        Int i = 0;
+        for (Int j in range(0, self.table.length)) {
+            if (self.table[j] != null and not self.deleted[j]) {
+                elements[i] = self.table[j];
+                i = i + 1;
+            }
+        }
+        return elements;
+    }
+    
+    function getSize() -> Int {
+        return self.size;
+    }
+    
+    function isEmpty() -> Bool {
+        return self.size == 0;
+    }
+}
+
+/////////////// supporting definitions ///////////////
+
+abstract Collection<<T>> {
+    function toArray() -> Array[T];
+    function getSize() -> Int;
+    function isEmpty() -> Bool;
+}

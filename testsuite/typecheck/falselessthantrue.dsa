@@ -1,0 +1,4 @@
+function main() -> Int {
+    Bool f_lt_t = false < true;
+    return 1;
+}

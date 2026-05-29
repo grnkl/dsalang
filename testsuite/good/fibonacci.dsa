@@ -1,0 +1,21 @@
+function main () -> Array[Int] {
+  Array[Int] results = new Array[Int](33);
+  Int i = 0;
+
+  Int a;
+  Int b;
+  a = 1;
+  b = a;
+
+  results[i] = a;
+  i = i + 1;
+
+  while (i < 33 and b < 5000000) {
+    results[i] = b;
+    i = i + 1;
+    b = a + b;
+    a = b - a;
+  }
+
+  return results;
+}

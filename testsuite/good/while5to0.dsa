@@ -1,0 +1,17 @@
+function main() -> Array[Int] {
+    Array[Int] results = new Array[Int](5);
+
+    Int x;
+    Int i = 0;
+
+    x = 5;
+    while (x > 0) {
+        results[i] = x;
+        i = i + 1;
+        x = x-1;
+    }
+
+    results[i] = x;
+
+    return results;
+}
